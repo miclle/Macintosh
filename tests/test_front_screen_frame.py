@@ -164,6 +164,40 @@ class FrontScreenFrameTest(unittest.TestCase):
         self.assertIn("screen_cut_depth,", source)
         self.assertNotIn("front_y_at(P.screen_z) - 24", source)
 
+    def test_screen_bottom_bezel_is_sealed_from_below(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "generate_macintosh_case.py"
+        source = script.read_text(encoding="utf-8")
+        self.assertIn("screen_bottom_bezel_seal_depth: float = 4.0", source)
+        self.assertIn("screen_bottom_bezel_seal_overlap: float = 0.2", source)
+        self.assertIn("def make_screen_bottom_bezel_seal():", source)
+        self.assertIn("seal_y = recess_depth - P.screen_bottom_bezel_seal_overlap", source)
+        self.assertIn("seal_height = P.screen_bezel_slope_width + P.screen_cut_bezel_overlap", source)
+        self.assertIn("Part.makeBox(", source)
+        self.assertIn("seal_width,", source)
+        self.assertIn("P.screen_bottom_bezel_seal_depth,", source)
+        self.assertIn("seal_height,", source)
+        self.assertIn("front_y_at(screen_bezel_recess_origin_z())", source)
+        self.assertIn("screen_bottom_bezel_seal = make_screen_bottom_bezel_seal()", source)
+        self.assertIn("shell = shell.fuse(screen_bottom_bezel_seal)", source)
+        self.assertLess(source.index("shell = shell.fuse(screen_bottom_bezel_seal)"), source.index("shell = shell.cut(screen_cut)"))
+
+    def test_front_inner_relief_keeps_lower_floor_sealed(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "generate_macintosh_case.py"
+        source = script.read_text(encoding="utf-8")
+        self.assertIn("front_inner_relief_floor_thickness: float = 3.0", source)
+        self.assertIn("relief_bottom_z = front_bottom_z + P.front_inner_relief_floor_thickness", source)
+        self.assertIn("relief_height = front_top_z - relief_bottom_z", source)
+        self.assertIn("front_y_at(relief_bottom_z) + P.wall", source)
+        self.assertIn("relief_bottom_z,", source)
+        self.assertNotIn("front_y_at(front_bottom_z) + P.wall", source)
+
+    def test_step_export_strips_trailing_whitespace(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "generate_macintosh_case.py"
+        source = script.read_text(encoding="utf-8")
+        self.assertIn("def strip_trailing_whitespace(path: str) -> None:", source)
+        self.assertIn('line.rstrip(" \\t\\r\\n") + "\\n"', source)
+        self.assertIn("strip_trailing_whitespace(step_path)", source)
+
 
 if __name__ == "__main__":
     unittest.main()

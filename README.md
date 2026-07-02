@@ -50,7 +50,10 @@ The generated enclosure is:
   pocket and finger clearance.
 - Inset 210 x 160 mm LCD opening with a flush 5 mm front-shell border followed
   by a 3 mm wide, 30 degree inward-sloping bevel toward the LCD center before
-  the LCD visual plane.
+  the LCD visual plane; the lower bevel is backed by an integral seal so it is
+  closed when viewed from below.
+- The lower face of the front upper shell remains sealed below the internal
+  relief pocket, leaving a 3 mm floor instead of an open slot.
 - Internal LCD retaining bosses: 4.2 mm boss radius, 1.35 mm screw pilot hole
   radius, 9 mm boss depth, positioned just outside the LCD opening.
 - Rainbow badge and modern front I/O strip with USB-A, SD, USB-C, and status

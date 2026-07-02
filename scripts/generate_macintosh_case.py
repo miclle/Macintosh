@@ -40,12 +40,15 @@ class Params:
     screen_bezel_slope_angle_deg: float = 30.0
     screen_bezel_boolean_overlap: float = 0.6
     screen_cut_bezel_overlap: float = 0.2
+    screen_bottom_bezel_seal_depth: float = 4.0
+    screen_bottom_bezel_seal_overlap: float = 0.2
     screen_lower_forward_y: float = -28.0
     lcd_mount_boss_radius: float = 4.2
     lcd_mount_screw_hole_radius: float = 1.35
     lcd_mount_boss_depth: float = 9.0
     lcd_mount_screw_inset: float = 4.0
     front_inner_relief_depth: float = 42.0
+    front_inner_relief_floor_thickness: float = 3.0
 
     io_z: float = 50.0
     bottom_plate_thickness: float = 4.0
@@ -360,6 +363,28 @@ def make_screen_bezel_recess_cut():
     return cutter
 
 
+def make_screen_bottom_bezel_seal():
+    recess_depth = screen_bezel_recess_depth()
+    seal_width = P.lcd_width + 2 * P.screen_bezel_slope_width
+    seal_y = recess_depth - P.screen_bottom_bezel_seal_overlap
+    seal_height = P.screen_bezel_slope_width + P.screen_cut_bezel_overlap
+    seal = Part.makeBox(
+        seal_width,
+        P.screen_bottom_bezel_seal_depth,
+        seal_height,
+        App.Vector(-seal_width / 2.0, seal_y, 0),
+    )
+    seal.Placement = App.Placement(
+        App.Vector(
+            0,
+            front_y_at(screen_bezel_recess_origin_z()),
+            screen_bezel_recess_origin_z(),
+        ),
+        App.Rotation(App.Vector(1, 0, 0), P.front_tilt_deg),
+    )
+    return seal
+
+
 def make_lcd_internal_mounts():
     mount_x = P.lcd_width / 2.0 + P.lcd_mount_screw_inset
     bottom_z = P.screen_z - P.lcd_mount_screw_inset
@@ -387,15 +412,16 @@ def make_lcd_internal_mounts():
 
 
 def make_front_inner_relief_cut(front_bottom_z: float, front_top_z: float):
-    relief_height = front_top_z - front_bottom_z
+    relief_bottom_z = front_bottom_z + P.front_inner_relief_floor_thickness
+    relief_height = front_top_z - relief_bottom_z
     relief_width = P.body_width - 2 * P.wall
     return slanted_box(
         relief_width,
         P.front_inner_relief_depth,
         relief_height,
         -relief_width / 2.0,
-        front_y_at(front_bottom_z) + P.wall,
-        front_bottom_z,
+        front_y_at(relief_bottom_z) + P.wall,
+        relief_bottom_z,
     )
 
 
@@ -468,8 +494,13 @@ def make_main_shell():
 
     front_inner_relief_cut = make_front_inner_relief_cut(front_bottom_z, front_top_z)
     screen_bezel_recess_cut = make_screen_bezel_recess_cut()
+    screen_bottom_bezel_seal = make_screen_bottom_bezel_seal()
     shell = outer.cut(inner)
-    for cutter in (bottom_service_opening, front_inner_relief_cut, screen_bezel_recess_cut, screen_cut, io_cut, handle_cut):
+    for cutter in (bottom_service_opening, front_inner_relief_cut, screen_bezel_recess_cut):
+        shell = shell.cut(cutter)
+    shell = shell.fuse(screen_bottom_bezel_seal)
+    shell = shell.cut(screen_cut)
+    for cutter in (io_cut, handle_cut):
         shell = shell.cut(cutter)
 
     lcd_mounts = make_lcd_internal_mounts()
@@ -566,6 +597,14 @@ def save_preview(preview_path: str) -> None:
         print(f"Preview not saved: {exc}")
 
 
+def strip_trailing_whitespace(path: str) -> None:
+    with open(path, "r", encoding="utf-8") as handle:
+        lines = handle.readlines()
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        for line in lines:
+            handle.write(line.rstrip(" \t\r\n") + "\n")
+
+
 def set_default_front_view(doc) -> None:
     try:
         import FreeCADGui as Gui
@@ -634,6 +673,7 @@ def main() -> None:
     import Import
 
     Import.export([obj for obj in doc.Objects if hasattr(obj, "Shape")], step_path)
+    strip_trailing_whitespace(step_path)
     print(f"Saved {model_path}")
     print(f"Saved {step_path}")
     print(f"Body: {P.body_width:.1f} x {P.body_depth:.1f} x {P.body_height:.1f} mm")
