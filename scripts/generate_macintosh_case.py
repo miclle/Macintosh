@@ -425,6 +425,25 @@ def make_front_inner_relief_cut(front_bottom_z: float, front_top_z: float):
     )
 
 
+def make_lower_front_inner_wall_removal_cut(
+    front_step_rear_y: float,
+    inner_front_y: float,
+    inner_bottom_z: float,
+    top_z: float,
+):
+    cut_y = front_step_rear_y + P.wall
+    cut_depth = inner_front_y - cut_y + P.wall
+    cut_height = top_z - inner_bottom_z
+    return box(
+        P.body_width - 2 * P.wall,
+        cut_depth,
+        cut_height,
+        -P.body_width / 2.0 + P.wall,
+        cut_y,
+        inner_bottom_z,
+    )
+
+
 def front_y_at(z: float) -> float:
     # Approximate the slanted front plane. The lower front is forward, while
     # the screen top recedes toward the body like the reference photo.
@@ -438,6 +457,8 @@ def make_main_shell():
     front_bottom_z = P.io_z - 8
     front_lower_y = front_y_at(front_bottom_z)
     front_step_rear_y = -10
+    inner_front_y = 18
+    inner_bottom_z = 14
     side_profile = [
         (-10, 0),
         (P.body_depth - 8, 0),
@@ -459,8 +480,8 @@ def make_main_shell():
         P.body_depth - 34,
         214,
         -P.body_width / 2.0 + P.wall,
-        18,
-        14,
+        inner_front_y,
+        inner_bottom_z,
     )
 
     bottom_service_opening = rounded_box(
@@ -493,10 +514,16 @@ def make_main_shell():
     )
 
     front_inner_relief_cut = make_front_inner_relief_cut(front_bottom_z, front_top_z)
+    lower_front_inner_wall_cut = make_lower_front_inner_wall_removal_cut(
+        front_step_rear_y,
+        inner_front_y,
+        inner_bottom_z,
+        P.io_z + 8,
+    )
     screen_bezel_recess_cut = make_screen_bezel_recess_cut()
     screen_bottom_bezel_seal = make_screen_bottom_bezel_seal()
     shell = outer.cut(inner)
-    for cutter in (bottom_service_opening, front_inner_relief_cut, screen_bezel_recess_cut):
+    for cutter in (bottom_service_opening, lower_front_inner_wall_cut, front_inner_relief_cut, screen_bezel_recess_cut):
         shell = shell.cut(cutter)
     shell = shell.fuse(screen_bottom_bezel_seal)
     shell = shell.cut(screen_cut)
