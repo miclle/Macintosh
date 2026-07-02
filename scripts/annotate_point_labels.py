@@ -1,0 +1,342 @@
+"""Create a review copy with numbered key-point labels for a model object."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import csv
+import os
+import sys
+
+import Draft
+import FreeCAD as App
+import Part
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from generate_macintosh_case import capture_gui_metadata, restore_gui_metadata
+
+
+DEFAULT_OBJECTS = [
+    "front_case_shell",
+    "rear_case_shell",
+    "removable_bottom_plate",
+    "lcd_dark_glass_visual",
+    "front_io_recess_shadow",
+    "front_usb_a_left",
+    "front_usb_a_right",
+    "front_sd_slot",
+    "front_usb_c_slot",
+    "front_small_status_slit",
+    "front_badge_white_backing",
+    "front_rainbow_badge_stripe_1",
+    "front_rainbow_badge_stripe_2",
+    "front_rainbow_badge_stripe_3",
+    "front_rainbow_badge_stripe_4",
+    "front_rainbow_badge_stripe_5",
+]
+
+SHELL_OBJECTS = {
+    "front_case_shell",
+}
+
+FULL_CORNER_OBJECTS = {
+    "rear_case_shell",
+}
+
+BOUNDING_BOX_OBJECTS = {
+    "removable_bottom_plate",
+}
+
+
+def scaled(vector: App.Vector, factor: float) -> App.Vector:
+    return App.Vector(vector.x * factor, vector.y * factor, vector.z * factor)
+
+
+def vertex_key(point: App.Vector, tolerance: float) -> tuple[int, int, int]:
+    return (
+        round(point.x / tolerance),
+        round(point.y / tolerance),
+        round(point.z / tolerance),
+    )
+
+
+def offset_direction(point: App.Vector, shape) -> App.Vector:
+    center = shape.BoundBox.Center
+    direction = point - center
+    if direction.Length <= 0:
+        return App.Vector(0, -1, 0)
+    direction.normalize()
+    return direction
+
+
+def add_point_label(doc, label: str, point: App.Vector, direction: App.Vector, text_height: float, marker_radius: float) -> list[str]:
+    text_point = point + scaled(direction, marker_radius * 6.5)
+
+    marker = doc.addObject("Part::Feature", f"{label}_marker")
+    marker.Label = f"{label} marker"
+    marker.Shape = Part.makeSphere(marker_radius, point)
+
+    text = Draft.make_text(
+        label,
+        placement=App.Placement(text_point, App.Rotation()),
+        screen=True,
+        height=text_height,
+    )
+    text.Label = label
+    return [marker.Name, text.Name]
+
+
+def collect_key_points(shape, tolerance: float, object_name: str) -> list[dict[str, object]]:
+    points: dict[tuple[int, int, int], dict[str, object]] = {}
+
+    for face_index, face in enumerate(shape.Faces, start=1):
+        for vertex in face.Vertexes:
+            point = vertex.Point
+            key = vertex_key(point, tolerance)
+            if key not in points:
+                points[key] = {
+                    "point": App.Vector(point.x, point.y, point.z),
+                    "object": object_name,
+                    "faces": set(),
+                }
+            points[key]["faces"].add(face_index)
+
+    return sorted(
+        points.values(),
+        key=lambda item: (
+            item["point"].z,
+            item["point"].y,
+            item["point"].x,
+        ),
+    )
+
+
+def collect_prominent_key_points(shape, tolerance: float, object_name: str, min_axis_count: int) -> list[dict[str, object]]:
+    points = collect_key_points(shape, tolerance, object_name)
+
+    def rounded(value: float) -> int:
+        return round(value / tolerance)
+
+    x_counts = Counter(rounded(item["point"].x) for item in points)
+    y_counts = Counter(rounded(item["point"].y) for item in points)
+    z_counts = Counter(rounded(item["point"].z) for item in points)
+
+    filtered = []
+    for item in points:
+        point = item["point"]
+        prominent_axes = sum(
+            [
+                x_counts[rounded(point.x)] >= min_axis_count,
+                y_counts[rounded(point.y)] >= min_axis_count,
+                z_counts[rounded(point.z)] >= min_axis_count,
+            ]
+        )
+        if prominent_axes >= 2:
+            filtered.append(item)
+    return filtered
+
+
+def point_distance(a: App.Vector, b: App.Vector) -> float:
+    return (a - b).Length
+
+
+def looks_like_chamfer_pair(a: App.Vector, b: App.Vector, tolerance: float, max_distance: float) -> bool:
+    if point_distance(a, b) > max_distance:
+        return False
+    changed_axes = sum(
+        [
+            abs(a.x - b.x) > tolerance,
+            abs(a.y - b.y) > tolerance,
+            abs(a.z - b.z) > tolerance,
+        ]
+    )
+    return changed_axes >= 2
+
+
+def merge_chamfer_points(points: list[dict[str, object]], tolerance: float, max_distance: float) -> list[dict[str, object]]:
+    parents = list(range(len(points)))
+
+    def find(index: int) -> int:
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    def union(a: int, b: int) -> None:
+        root_a = find(a)
+        root_b = find(b)
+        if root_a != root_b:
+            parents[root_b] = root_a
+
+    for left_index, left_item in enumerate(points):
+        left_point = left_item["point"]
+        for right_index in range(left_index + 1, len(points)):
+            right_point = points[right_index]["point"]
+            if looks_like_chamfer_pair(left_point, right_point, tolerance, max_distance):
+                union(left_index, right_index)
+
+    groups: dict[int, list[dict[str, object]]] = {}
+    for index, item in enumerate(points):
+        groups.setdefault(find(index), []).append(item)
+
+    merged = []
+    for items in groups.values():
+        if len(items) == 1:
+            merged.append(items[0])
+            continue
+
+        count = len(items)
+        point = App.Vector(
+            sum(item["point"].x for item in items) / count,
+            sum(item["point"].y for item in items) / count,
+            sum(item["point"].z for item in items) / count,
+        )
+        faces = set()
+        for item in items:
+            faces.update(item["faces"])
+        merged.append(
+            {
+                "point": point,
+                "object": items[0]["object"],
+                "faces": faces,
+                "source": f"chamfer_merge:{count}",
+            }
+        )
+
+    return sorted(
+        merged,
+        key=lambda item: (
+            item["point"].z,
+            item["point"].y,
+            item["point"].x,
+        ),
+    )
+
+
+def collect_bounding_box_points(shape, object_name: str) -> list[dict[str, object]]:
+    bbox = shape.BoundBox
+    points = []
+    for z in (bbox.ZMin, bbox.ZMax):
+        for y in (bbox.YMin, bbox.YMax):
+            for x in (bbox.XMin, bbox.XMax):
+                points.append(
+                    {
+                        "point": App.Vector(x, y, z),
+                        "object": object_name,
+                        "faces": set(),
+                        "source": "bounding_box",
+                    }
+                )
+    return points
+
+
+def parse_object_names(object_names: str) -> list[str]:
+    return [name.strip() for name in object_names.split(",") if name.strip()]
+
+
+def annotate_points(
+    input_model: str,
+    output_model: str,
+    csv_path: str,
+    object_names: list[str],
+    label_prefix: str,
+    tolerance: float,
+    shell_min_axis_count: int,
+    chamfer_merge_distance: float,
+) -> None:
+    gui_metadata = capture_gui_metadata(input_model)
+    doc = App.openDocument(input_model)
+
+    targets = []
+    for object_name in object_names:
+        target = doc.getObject(object_name)
+        if target is None or not hasattr(target, "Shape"):
+            raise ValueError(f"Object not found or has no Shape: {object_name}")
+        targets.append(target)
+
+    group = doc.addObject("App::DocumentObjectGroup", "front_component_point_labels")
+    group.Label = "前视图元件角点编号"
+
+    key_points = []
+    for target in targets:
+        if target.Name in FULL_CORNER_OBJECTS:
+            points = collect_key_points(target.Shape, tolerance, target.Name)
+            key_points.extend(merge_chamfer_points(points, tolerance, chamfer_merge_distance))
+        elif target.Name in SHELL_OBJECTS:
+            points = collect_prominent_key_points(target.Shape, tolerance, target.Name, shell_min_axis_count)
+            key_points.extend(merge_chamfer_points(points, tolerance, chamfer_merge_distance))
+        elif target.Name in BOUNDING_BOX_OBJECTS:
+            key_points.extend(collect_bounding_box_points(target.Shape, target.Name))
+        else:
+            key_points.extend(collect_key_points(target.Shape, tolerance, target.Name))
+
+    os.makedirs(os.path.dirname(csv_path), exist_ok=True)
+    with open(csv_path, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(
+            [
+                "label",
+                "object",
+                "x",
+                "y",
+                "z",
+                "adjacent_faces",
+            ]
+        )
+        for index, item in enumerate(key_points, start=1):
+            label = f"{label_prefix}{index:03d}"
+            point = item["point"]
+            target = doc.getObject(item["object"])
+            direction = offset_direction(point, target.Shape)
+            names = add_point_label(doc, label, point, direction, text_height=3.0, marker_radius=0.6)
+            for name in names:
+                group.addObject(doc.getObject(name))
+
+            writer.writerow(
+                [
+                    label,
+                    item["object"],
+                    f"{point.x:.6f}",
+                    f"{point.y:.6f}",
+                    f"{point.z:.6f}",
+                    item.get("source", " ".join(f"F{face_index:03d}" for face_index in sorted(item["faces"]))),
+                ]
+            )
+
+    doc.recompute()
+    os.makedirs(os.path.dirname(output_model), exist_ok=True)
+    doc.saveAs(output_model)
+    restore_gui_metadata(output_model, gui_metadata, {obj.Name for obj in doc.Objects})
+    print(f"Saved {output_model}")
+    print(f"Saved {csv_path}")
+    print(f"Labeled {len(key_points)} component corner points on {', '.join(object_names)}")
+    App.closeDocument(doc.Name)
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", default="models/macintosh_ipad_lcd_case.FCStd")
+    parser.add_argument("--output", default="models/macintosh_ipad_lcd_case_front_point_labels.FCStd")
+    parser.add_argument("--csv", default="exports/front_case_shell_point_labels.csv")
+    parser.add_argument("--objects", default=",".join(DEFAULT_OBJECTS))
+    parser.add_argument("--prefix", default="P")
+    parser.add_argument("--tolerance", type=float, default=0.001)
+    parser.add_argument("--shell-min-axis-count", type=int, default=6)
+    parser.add_argument("--chamfer-merge-distance", type=float, default=3.25)
+    args, _ = parser.parse_known_args(argv)
+
+    annotate_points(
+        args.input,
+        args.output,
+        args.csv,
+        parse_object_names(args.objects),
+        args.prefix,
+        args.tolerance,
+        args.shell_min_axis_count,
+        args.chamfer_merge_distance,
+    )
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

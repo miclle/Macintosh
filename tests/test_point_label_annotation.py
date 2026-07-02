@@ -1,0 +1,65 @@
+from __future__ import annotations
+
+from pathlib import Path
+import unittest
+
+
+class PointLabelAnnotationTest(unittest.TestCase):
+    def test_point_label_script_defaults_to_front_case_review_copy(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "annotate_point_labels.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn('default="models/macintosh_ipad_lcd_case_front_point_labels.FCStd"', source)
+        self.assertIn('default="exports/front_case_shell_point_labels.csv"', source)
+        self.assertIn('"front_case_shell"', source)
+        self.assertIn('"rear_case_shell"', source)
+        self.assertIn('"removable_bottom_plate"', source)
+        self.assertIn('"lcd_dark_glass_visual"', source)
+        self.assertIn('"front_usb_a_left"', source)
+        self.assertIn('default="P"', source)
+
+    def test_point_label_script_labels_component_corners_without_full_shell_clutter(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "annotate_point_labels.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn("def collect_key_points(shape, tolerance: float, object_name: str)", source)
+        self.assertIn("def collect_prominent_key_points(shape, tolerance: float, object_name: str, min_axis_count: int)", source)
+        self.assertIn("def merge_chamfer_points(points: list[dict[str, object]], tolerance: float, max_distance: float)", source)
+        self.assertIn("def looks_like_chamfer_pair(a: App.Vector, b: App.Vector, tolerance: float, max_distance: float)", source)
+        self.assertIn("def collect_bounding_box_points(shape, object_name: str)", source)
+        self.assertIn("FULL_CORNER_OBJECTS = {", source)
+        self.assertIn('    "rear_case_shell",', source)
+        self.assertIn("target.Name in FULL_CORNER_OBJECTS", source)
+        self.assertIn("target.Name in SHELL_OBJECTS", source)
+        self.assertIn("target.Name in BOUNDING_BOX_OBJECTS", source)
+        self.assertIn("for vertex in face.Vertexes:", source)
+        self.assertIn('"adjacent_faces"', source)
+        self.assertIn("vertex_key(point, tolerance)", source)
+        self.assertIn('parser.add_argument("--objects", default=",".join(DEFAULT_OBJECTS))', source)
+        self.assertIn('parser.add_argument("--shell-min-axis-count", type=int, default=6)', source)
+        self.assertIn('parser.add_argument("--chamfer-merge-distance", type=float, default=3.25)', source)
+
+    def test_chamfer_merge_only_targets_close_multi_axis_pairs(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "annotate_point_labels.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn("return changed_axes >= 2", source)
+        self.assertIn('\"source\": f\"chamfer_merge:{count}\"', source)
+
+    def test_point_marker_stays_on_actual_vertex(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "annotate_point_labels.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn("marker.Shape = Part.makeSphere(marker_radius, point)", source)
+        self.assertIn("text_point = point + scaled(direction, marker_radius * 6.5)", source)
+        self.assertNotIn("marker.Shape = Part.makeSphere(marker_radius, label_point)", source)
+
+    def test_point_label_csv_uses_lf_line_endings(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "annotate_point_labels.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn('csv.writer(handle, lineterminator="\\n")', source)
+
+
+if __name__ == "__main__":
+    unittest.main()
