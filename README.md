@@ -46,8 +46,8 @@ The generated enclosure is:
   opening remains the service access path.
 - Deep side body with one continuous main top plane and clipped rear top
   corners.
-- Clean top surface with a deeper 126 x 128 x 34 mm recessed carry-handle
-  pocket and finger clearance.
+- Clean top surface with a narrower 98.6 x 128 x 51 mm recessed carry-handle
+  pocket, finger clearance, and a sealed shell floor below the recess.
 - Inset 210 x 160 mm LCD opening with a flush 5 mm front-shell border followed
   by a 3 mm wide, 30 degree inward-sloping bevel toward the LCD center before
   the LCD visual plane; the lower bevel is backed by an integral seal so it is

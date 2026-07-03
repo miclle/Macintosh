@@ -49,6 +49,11 @@ class Params:
     lcd_mount_screw_inset: float = 4.0
     front_inner_relief_depth: float = 42.0
     front_inner_relief_floor_thickness: float = 3.0
+    top_handle_recess_base_width: float = 126.0
+    top_handle_recess_base_depth: float = 34.0
+    top_handle_recess_depth_scale: float = 1.5
+    top_handle_recess_length: float = 128.0
+    top_handle_recess_floor_thickness: float = 3.0
 
     io_z: float = 50.0
     bottom_plate_thickness: float = 4.0
@@ -70,6 +75,18 @@ def screen_bezel_recess_origin_z() -> float:
     rotation = math.radians(P.front_tilt_deg)
     recess_depth = screen_bezel_recess_depth()
     return P.screen_z - recess_depth * math.sin(rotation) - P.screen_bezel_slope_width * math.cos(rotation)
+
+
+def top_handle_recess_width() -> float:
+    return P.body_width * 3.0 / 7.0
+
+
+def top_handle_recess_depth() -> float:
+    return P.top_handle_recess_base_depth * P.top_handle_recess_depth_scale
+
+
+def top_handle_recess_bottom_z() -> float:
+    return P.body_height - top_handle_recess_depth()
 
 
 DOCUMENT_LABEL_ZH = "Macintosh iPad LCD 外壳"
@@ -459,10 +476,11 @@ def make_main_shell():
     front_step_rear_y = -10
     inner_front_y = 18
     inner_bottom_z = 14
+    inner_top_z = top_handle_recess_bottom_z() - P.top_handle_recess_floor_thickness
     side_profile = [
         (-10, 0),
         (P.body_depth - 8, 0),
-        (P.body_depth - 3, P.body_height - 42),
+        (P.body_depth - 3, top_handle_recess_bottom_z()),
         (P.body_depth - 25, P.body_height - 20),
         (front_y_at(front_top_z), front_top_z),
         (front_lower_y, front_bottom_z),
@@ -478,7 +496,7 @@ def make_main_shell():
     inner = box(
         P.body_width - 2 * P.wall,
         P.body_depth - 34,
-        214,
+        inner_top_z - inner_bottom_z,
         -P.body_width / 2.0 + P.wall,
         inner_front_y,
         inner_bottom_z,
@@ -505,12 +523,14 @@ def make_main_shell():
 
     io_cut = slanted_box(126, 18, 27, -20, front_y_at(P.io_z) - 12, P.io_z - 4)
 
+    handle_width = top_handle_recess_width()
+    handle_depth = top_handle_recess_depth()
     handle_cut = rounded_box(
-        126,
-        128,
-        34,
+        handle_width,
+        P.top_handle_recess_length,
+        handle_depth,
         2.0,
-        App.Vector(-63, P.body_depth * 0.47, P.body_height - 34),
+        App.Vector(-handle_width / 2.0, P.body_depth * 0.47, top_handle_recess_bottom_z()),
     )
 
     front_inner_relief_cut = make_front_inner_relief_cut(front_bottom_z, front_top_z)
