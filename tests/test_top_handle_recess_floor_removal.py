@@ -38,7 +38,7 @@ class TopHandleRecessFloorRemovalTest(unittest.TestCase):
         self.assertIn("return P.body_width * 3.0 / 7.0", source)
         self.assertIn("return P.top_handle_recess_base_depth * P.top_handle_recess_depth_scale", source)
         self.assertIn("inner_top_z = top_handle_recess_bottom_z() - P.top_handle_recess_floor_thickness", source)
-        self.assertIn("(P.body_depth - 3, top_handle_recess_bottom_z())", source)
+        self.assertIn("(rear_back_y, top_handle_recess_bottom_z())", source)
         self.assertIn("handle_width = top_handle_recess_width()", source)
         self.assertIn("handle_depth = top_handle_recess_depth()", source)
 

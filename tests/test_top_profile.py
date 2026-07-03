@@ -86,6 +86,15 @@ class TopProfileTest(unittest.TestCase):
         self.assertIsInstance(side_profile, ast.List)
         self.assertEqual(len(side_profile.elts), 8)
 
+    def test_rear_back_face_is_vertical_to_bottom(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "generate_macintosh_case.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn("rear_back_y = P.body_depth - 3", source)
+        self.assertIn("(rear_back_y, 0)", source)
+        self.assertIn("(rear_back_y, top_handle_recess_bottom_z())", source)
+        self.assertNotIn("(P.body_depth - 8, 0)", source)
+
 
 if __name__ == "__main__":
     unittest.main()

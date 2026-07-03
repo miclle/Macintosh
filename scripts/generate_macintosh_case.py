@@ -477,10 +477,11 @@ def make_main_shell():
     inner_front_y = 18
     inner_bottom_z = 14
     inner_top_z = top_handle_recess_bottom_z() - P.top_handle_recess_floor_thickness
+    rear_back_y = P.body_depth - 3
     side_profile = [
         (-10, 0),
-        (P.body_depth - 8, 0),
-        (P.body_depth - 3, top_handle_recess_bottom_z()),
+        (rear_back_y, 0),
+        (rear_back_y, top_handle_recess_bottom_z()),
         (P.body_depth - 25, P.body_height - 20),
         (front_y_at(front_top_z), front_top_z),
         (front_lower_y, front_bottom_z),
