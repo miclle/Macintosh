@@ -16,9 +16,12 @@ review model.
 - `models/macintosh_ipad_lcd_case_front_point_labels.FCStd` - point-label
   review copy with numbered vertex markers for visual cleanup work.
 - `exports/macintosh_ipad_lcd_case.step` - STEP export for other CAD/CAM tools.
+- `exports/macintosh_ipad_lcd_case_drawings.svg` - six-view flat drawing with
+  dimension annotations for front, rear, left, right, top, and bottom faces.
 - `exports/front_case_shell_point_labels.csv` - exported point coordinates for
   the front-shell review labels.
 - `scripts/generate_macintosh_case.py` - parameterized model generator.
+- `scripts/generate_svg_drawings.py` - SVG drawing generator.
 - `scripts/annotate_point_labels.py` - point-label model and CSV generator.
 - `scripts/model_review_cleanup.py` - shared review-geometry cleanup rules used
   by the main model and point-label model.
@@ -80,6 +83,15 @@ the point-label model adds marker spheres and text labels. Use these files for
 layout and cleanup review. Restore or add solid closure only when the fabrication
 workflow needs watertight slicer-ready parts.
 
+## Drawing boundary
+
+`exports/macintosh_ipad_lcd_case_drawings.svg` is a generated six-view
+orthographic drawing sheet for visual review and measurement discussion. It
+shows the front, rear, left, right, top, and bottom faces with dimension lines
+placed outside the part outlines. The SVG is generated from the same dimensional
+layout rules used by the model, but it is not a FreeCAD TechDraw projection and
+should not replace checking the FCStd/STEP geometry before fabrication.
+
 ## Regenerate
 
 Run the generators inside FreeCAD's Python environment:
@@ -87,6 +99,7 @@ Run the generators inside FreeCAD's Python environment:
 ```sh
 freecadcmd scripts/generate_macintosh_case.py
 freecadcmd scripts/annotate_point_labels.py
+python scripts/generate_svg_drawings.py
 ```
 
 Measure the real LCD metal frame and any optional modules before fabrication.

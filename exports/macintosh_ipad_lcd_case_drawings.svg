@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000mm" height="760mm" viewBox="0 0 1000 760">
+  <defs>
+    <marker id="arrow" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse">
+      <path d="M0,0 L5,2.5 L0,5 z" class="arrow"/>
+    </marker>
+  </defs>
+  <style>
+    .sheet { fill: #fff; }
+    .edge { fill: none; stroke: #111; stroke-width: 0.45; vector-effect: non-scaling-stroke; }
+    .feature { fill: none; stroke: #555; stroke-width: 0.28; vector-effect: non-scaling-stroke; }
+    .hidden { fill: none; stroke: #8a8a8a; stroke-width: 0.22; stroke-dasharray: 2 1.4; vector-effect: non-scaling-stroke; }
+    .glass { fill: #dce6f8; stroke: #333; stroke-width: 0.3; vector-effect: non-scaling-stroke; }
+    .dim { fill: none; stroke: #0b5cad; stroke-width: 0.24; vector-effect: non-scaling-stroke; }
+    .dim-ext { fill: none; stroke: #0b5cad; stroke-width: 0.18; vector-effect: non-scaling-stroke; }
+    .arrow { fill: #0b5cad; }
+    .title { font: 700 5px Arial, sans-serif; fill: #111; }
+    .label { font: 3.8px Arial, sans-serif; fill: #111; }
+    .dim-label { font: 3.4px Arial, sans-serif; fill: #0b5cad; paint-order: stroke; stroke: #fff; stroke-width: 1.2; }
+    .note { font: 3.2px Arial, sans-serif; fill: #333; }
+    .note-box { fill: #fff; stroke: #bbb; stroke-width: 0.2; }
+  </style>
+  <rect class="sheet" x="0" y="0" width="1000" height="760"/>
+  <text class="title" x="500.00" y="18.00" text-anchor="middle">Macintosh iPad LCD Case - Dimensioned Orthographic Drawings</text>
+  <text class="label" x="500.00" y="27.00" text-anchor="middle">All faces shown: front, rear, left, right, top, bottom. Units: millimeters.</text>
+  <text class="title" x="170.00" y="37.00" text-anchor="middle">Front face</text>
+  <rect class="edge" x="55.00" y="55.00" width="230.00" height="262.00"/>
+  <rect class="glass" x="65.00" y="65.00" width="210.00" height="160.00"/>
+  <rect class="feature" x="57.00" y="57.00" width="226.00" height="176.00"/>
+  <circle class="feature" cx="61.00" cy="229.00" r="2.0"/>
+  <circle class="feature" cx="61.00" cy="61.00" r="2.0"/>
+  <circle class="feature" cx="279.00" cy="229.00" r="2.0"/>
+  <circle class="feature" cx="279.00" cy="61.00" r="2.0"/>
+  <rect class="feature" x="90.00" y="261.00" width="160.00" height="42.00"/>
+  <text class="label" x="170.00" y="282.00" text-anchor="middle">front lower closed panel</text>
+  <line class="dim-ext" x1="55.00" y1="317.00" x2="55.00" y2="335.00"/>
+  <line class="dim-ext" x1="285.00" y1="317.00" x2="285.00" y2="335.00"/>
+  <line class="dim" x1="55.00" y1="335.00" x2="285.00" y2="335.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="170.00" y="332.00" text-anchor="middle">230 mm overall width</text>
+  <line class="dim-ext" x1="55.00" y1="55.00" x2="35.00" y2="55.00"/>
+  <line class="dim-ext" x1="55.00" y1="317.00" x2="35.00" y2="317.00"/>
+  <line class="dim" x1="35.00" y1="55.00" x2="35.00" y2="317.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="32.00" y="186.00" text-anchor="middle" transform="rotate(-90 32.00 186.00)">262 mm visible height</text>
+  <line class="dim-ext" x1="65.00" y1="65.00" x2="65.00" y2="52.00"/>
+  <line class="dim-ext" x1="275.00" y1="65.00" x2="275.00" y2="52.00"/>
+  <line class="dim" x1="65.00" y1="52.00" x2="275.00" y2="52.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="170.00" y="49.00" text-anchor="middle">LCD 210 mm</text>
+  <line class="dim-ext" x1="285.00" y1="65.00" x2="305.00" y2="65.00"/>
+  <line class="dim-ext" x1="285.00" y1="225.00" x2="305.00" y2="225.00"/>
+  <line class="dim" x1="305.00" y1="65.00" x2="305.00" y2="225.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="302.00" y="145.00" text-anchor="middle" transform="rotate(-90 302.00 145.00)">LCD 160 mm</text>
+  <line class="dim-ext" x1="285.00" y1="225.00" x2="319.00" y2="225.00"/>
+  <line class="dim-ext" x1="285.00" y1="317.00" x2="319.00" y2="317.00"/>
+  <line class="dim" x1="319.00" y1="225.00" x2="319.00" y2="317.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="316.00" y="271.00" text-anchor="middle" transform="rotate(-90 316.00 271.00)">screen bottom 92 mm</text>
+  <rect class="note-box" x="51.00" y="340.00" width="105.00" height="19.00"/>
+  <text class="note" x="55.00" y="349.00" text-anchor="start">All dimensions in mm</text>
+  <text class="note" x="55.00" y="355.00" text-anchor="start">Dimension lines stay outside the part outline</text>
+  <text class="title" x="485.00" y="37.00" text-anchor="middle">Rear face</text>
+  <rect class="edge" x="370.00" y="55.00" width="230.00" height="262.00"/>
+  <rect class="glass" x="380.00" y="65.00" width="210.00" height="160.00"/>
+  <rect class="feature" x="372.00" y="57.00" width="226.00" height="176.00"/>
+  <circle class="feature" cx="376.00" cy="229.00" r="2.0"/>
+  <circle class="feature" cx="376.00" cy="61.00" r="2.0"/>
+  <circle class="feature" cx="594.00" cy="229.00" r="2.0"/>
+  <circle class="feature" cx="594.00" cy="61.00" r="2.0"/>
+  <rect class="feature" x="388.00" y="270.00" width="194.00" height="28.00"/>
+  <rect class="feature" x="558.00" y="151.00" width="22.00" height="94.00"/>
+  <text class="label" x="485.00" y="302.00" text-anchor="middle">rear bottom closed face</text>
+  <line class="dim-ext" x1="370.00" y1="317.00" x2="370.00" y2="335.00"/>
+  <line class="dim-ext" x1="600.00" y1="317.00" x2="600.00" y2="335.00"/>
+  <line class="dim" x1="370.00" y1="335.00" x2="600.00" y2="335.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="485.00" y="332.00" text-anchor="middle">230 mm overall width</text>
+  <line class="dim-ext" x1="370.00" y1="55.00" x2="350.00" y2="55.00"/>
+  <line class="dim-ext" x1="370.00" y1="317.00" x2="350.00" y2="317.00"/>
+  <line class="dim" x1="350.00" y1="55.00" x2="350.00" y2="317.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="347.00" y="186.00" text-anchor="middle" transform="rotate(-90 347.00 186.00)">262 mm visible height</text>
+  <line class="dim-ext" x1="380.00" y1="65.00" x2="380.00" y2="52.00"/>
+  <line class="dim-ext" x1="590.00" y1="65.00" x2="590.00" y2="52.00"/>
+  <line class="dim" x1="380.00" y1="52.00" x2="590.00" y2="52.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="485.00" y="49.00" text-anchor="middle">LCD 210 mm</text>
+  <line class="dim-ext" x1="600.00" y1="65.00" x2="620.00" y2="65.00"/>
+  <line class="dim-ext" x1="600.00" y1="225.00" x2="620.00" y2="225.00"/>
+  <line class="dim" x1="620.00" y1="65.00" x2="620.00" y2="225.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="617.00" y="145.00" text-anchor="middle" transform="rotate(-90 617.00 145.00)">LCD 160 mm</text>
+  <line class="dim-ext" x1="600.00" y1="225.00" x2="634.00" y2="225.00"/>
+  <line class="dim-ext" x1="600.00" y1="317.00" x2="634.00" y2="317.00"/>
+  <line class="dim" x1="634.00" y1="225.00" x2="634.00" y2="317.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="631.00" y="271.00" text-anchor="middle" transform="rotate(-90 631.00 271.00)">screen bottom 92 mm</text>
+  <rect class="note-box" x="366.00" y="340.00" width="105.00" height="19.00"/>
+  <text class="note" x="370.00" y="349.00" text-anchor="start">All dimensions in mm</text>
+  <text class="note" x="370.00" y="355.00" text-anchor="start">Dimension lines stay outside the part outline</text>
+  <text class="title" x="183.98" y="371.00" text-anchor="middle">Left side</text>
+  <polyline class="edge" points="74.96,647.00 309.96,647.00 309.96,423.00 287.96,392.00 82.01,385.00 55.00,605.00 74.96,605.00 74.96,647.00"/>
+  <rect class="feature" x="140.96" y="602.60" width="134.00" height="2.40"/>
+  <rect class="feature" x="140.96" y="594.60" width="134.00" height="2.40"/>
+  <rect class="feature" x="140.96" y="586.60" width="134.00" height="2.40"/>
+  <rect class="feature" x="140.96" y="578.60" width="134.00" height="2.40"/>
+  <rect class="feature" x="140.96" y="570.60" width="134.00" height="2.40"/>
+  <rect class="feature" x="140.96" y="562.60" width="134.00" height="2.40"/>
+  <rect class="hidden" x="192.12" y="372.00" width="128.00" height="51.00"/>
+  <line class="dim-ext" x1="55.00" y1="647.00" x2="55.00" y2="665.00"/>
+  <line class="dim-ext" x1="312.96" y1="647.00" x2="312.96" y2="665.00"/>
+  <line class="dim" x1="55.00" y1="665.00" x2="312.96" y2="665.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="183.98" y="662.00" text-anchor="middle">255 mm actual side depth</text>
+  <line class="dim-ext" x1="55.00" y1="385.00" x2="37.00" y2="385.00"/>
+  <line class="dim-ext" x1="55.00" y1="647.00" x2="37.00" y2="647.00"/>
+  <line class="dim" x1="37.00" y1="385.00" x2="37.00" y2="647.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="34.00" y="516.00" text-anchor="middle" transform="rotate(-90 34.00 516.00)">262 mm visible height</text>
+  <line class="dim-ext" x1="140.96" y1="605.00" x2="140.96" y2="622.00"/>
+  <line class="dim-ext" x1="274.96" y1="605.00" x2="274.96" y2="622.00"/>
+  <line class="dim" x1="140.96" y1="622.00" x2="274.96" y2="622.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="207.96" y="619.00" text-anchor="middle">vent run 134 mm</text>
+  <line class="dim-ext" x1="312.96" y1="562.60" x2="330.96" y2="562.60"/>
+  <line class="dim-ext" x1="312.96" y1="605.00" x2="330.96" y2="605.00"/>
+  <line class="dim" x1="330.96" y1="562.60" x2="330.96" y2="605.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="327.96" y="583.80" text-anchor="middle" transform="rotate(-90 327.96 583.80)">6 vents, 8 mm pitch</text>
+  <line class="dim-ext" x1="312.96" y1="385.00" x2="344.96" y2="385.00"/>
+  <line class="dim-ext" x1="312.96" y1="605.00" x2="344.96" y2="605.00"/>
+  <line class="dim" x1="344.96" y1="385.00" x2="344.96" y2="605.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="341.96" y="495.00" text-anchor="middle" transform="rotate(-90 341.96 495.00)">front slope span</text>
+  <rect class="note-box" x="51.00" y="670.00" width="105.00" height="19.00"/>
+  <text class="note" x="55.00" y="679.00" text-anchor="start">front tilt 7.0 deg</text>
+  <text class="note" x="55.00" y="685.00" text-anchor="start">wall 3.0 mm</text>
+  <text class="title" x="498.98" y="371.00" text-anchor="middle">Right side</text>
+  <polyline class="edge" points="389.96,647.00 624.96,647.00 624.96,423.00 602.96,392.00 397.01,385.00 370.00,605.00 389.96,605.00 389.96,647.00"/>
+  <rect class="feature" x="408.00" y="602.60" width="134.00" height="2.40"/>
+  <rect class="feature" x="408.00" y="594.60" width="134.00" height="2.40"/>
+  <rect class="feature" x="408.00" y="586.60" width="134.00" height="2.40"/>
+  <rect class="feature" x="408.00" y="578.60" width="134.00" height="2.40"/>
+  <rect class="feature" x="408.00" y="570.60" width="134.00" height="2.40"/>
+  <rect class="feature" x="408.00" y="562.60" width="134.00" height="2.40"/>
+  <rect class="hidden" x="490.84" y="372.00" width="128.00" height="51.00"/>
+  <line class="dim-ext" x1="370.00" y1="647.00" x2="370.00" y2="665.00"/>
+  <line class="dim-ext" x1="627.96" y1="647.00" x2="627.96" y2="665.00"/>
+  <line class="dim" x1="370.00" y1="665.00" x2="627.96" y2="665.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="498.98" y="662.00" text-anchor="middle">255 mm actual side depth</text>
+  <line class="dim-ext" x1="370.00" y1="385.00" x2="352.00" y2="385.00"/>
+  <line class="dim-ext" x1="370.00" y1="647.00" x2="352.00" y2="647.00"/>
+  <line class="dim" x1="352.00" y1="385.00" x2="352.00" y2="647.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="349.00" y="516.00" text-anchor="middle" transform="rotate(-90 349.00 516.00)">262 mm visible height</text>
+  <line class="dim-ext" x1="542.00" y1="605.00" x2="542.00" y2="622.00"/>
+  <line class="dim-ext" x1="408.00" y1="605.00" x2="408.00" y2="622.00"/>
+  <line class="dim" x1="542.00" y1="622.00" x2="408.00" y2="622.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="475.00" y="619.00" text-anchor="middle">vent run 134 mm</text>
+  <line class="dim-ext" x1="627.96" y1="562.60" x2="645.96" y2="562.60"/>
+  <line class="dim-ext" x1="627.96" y1="605.00" x2="645.96" y2="605.00"/>
+  <line class="dim" x1="645.96" y1="562.60" x2="645.96" y2="605.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="642.96" y="583.80" text-anchor="middle" transform="rotate(-90 642.96 583.80)">6 vents, 8 mm pitch</text>
+  <line class="dim-ext" x1="627.96" y1="385.00" x2="659.96" y2="385.00"/>
+  <line class="dim-ext" x1="627.96" y1="605.00" x2="659.96" y2="605.00"/>
+  <line class="dim" x1="659.96" y1="385.00" x2="659.96" y2="605.00" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="656.96" y="495.00" text-anchor="middle" transform="rotate(-90 656.96 495.00)">front slope span</text>
+  <rect class="note-box" x="366.00" y="670.00" width="105.00" height="19.00"/>
+  <text class="note" x="370.00" y="679.00" text-anchor="start">front tilt 7.0 deg</text>
+  <text class="note" x="370.00" y="685.00" text-anchor="start">wall 3.0 mm</text>
+  <text class="title" x="835.00" y="41.00" text-anchor="middle">Top face</text>
+  <rect class="edge" x="720.00" y="55.00" width="230.00" height="257.96"/>
+  <rect class="hidden" x="723.00" y="58.00" width="224.00" height="222.00"/>
+  <rect class="feature" x="785.71" y="47.84" width="98.57" height="128.00"/>
+  <text class="label" x="835.00" y="111.84" text-anchor="middle">recessed handle</text>
+  <line class="dim-ext" x1="720.00" y1="312.96" x2="720.00" y2="330.96"/>
+  <line class="dim-ext" x1="950.00" y1="312.96" x2="950.00" y2="330.96"/>
+  <line class="dim" x1="720.00" y1="330.96" x2="950.00" y2="330.96" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="835.00" y="327.96" text-anchor="middle">230 mm overall width</text>
+  <line class="dim-ext" x1="720.00" y1="55.00" x2="702.00" y2="55.00"/>
+  <line class="dim-ext" x1="720.00" y1="312.96" x2="702.00" y2="312.96"/>
+  <line class="dim" x1="702.00" y1="55.00" x2="702.00" y2="312.96" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="699.00" y="183.98" text-anchor="middle" transform="rotate(-90 699.00 183.98)">255 mm actual depth</text>
+  <line class="dim-ext" x1="785.71" y1="47.84" x2="785.71" y2="35.84"/>
+  <line class="dim-ext" x1="884.29" y1="47.84" x2="884.29" y2="35.84"/>
+  <line class="dim" x1="785.71" y1="35.84" x2="884.29" y2="35.84" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="835.00" y="32.84" text-anchor="middle">handle 98.6 mm</text>
+  <line class="dim-ext" x1="950.00" y1="47.84" x2="968.00" y2="47.84"/>
+  <line class="dim-ext" x1="950.00" y1="175.84" x2="968.00" y2="175.84"/>
+  <line class="dim" x1="968.00" y1="47.84" x2="968.00" y2="175.84" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="965.00" y="111.84" text-anchor="middle" transform="rotate(-90 965.00 111.84)">handle 128 mm</text>
+  <rect class="note-box" x="716.00" y="335.96" width="105.00" height="19.00"/>
+  <text class="note" x="720.00" y="344.96" text-anchor="start">Actual depth includes front lip projection</text>
+  <text class="note" x="720.00" y="350.96" text-anchor="start">Design body depth parameter is 228 mm</text>
+  <text class="title" x="835.00" y="371.00" text-anchor="middle">Bottom face</text>
+  <rect class="edge" x="720.00" y="385.00" width="230.00" height="257.96"/>
+  <rect class="hidden" x="723.00" y="388.00" width="224.00" height="222.00"/>
+  <text class="label" x="835.00" y="513.98" text-anchor="middle">integral closed bottom face</text>
+  <line class="dim-ext" x1="720.00" y1="642.96" x2="720.00" y2="660.96"/>
+  <line class="dim-ext" x1="950.00" y1="642.96" x2="950.00" y2="660.96"/>
+  <line class="dim" x1="720.00" y1="660.96" x2="950.00" y2="660.96" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="835.00" y="657.96" text-anchor="middle">230 mm overall width</text>
+  <line class="dim-ext" x1="720.00" y1="385.00" x2="702.00" y2="385.00"/>
+  <line class="dim-ext" x1="720.00" y1="642.96" x2="702.00" y2="642.96"/>
+  <line class="dim" x1="702.00" y1="385.00" x2="702.00" y2="642.96" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="dim-label" x="699.00" y="513.98" text-anchor="middle" transform="rotate(-90 699.00 513.98)">255 mm actual depth</text>
+  <rect class="note-box" x="716.00" y="665.96" width="105.00" height="19.00"/>
+  <text class="note" x="720.00" y="674.96" text-anchor="start">Actual depth includes front lip projection</text>
+  <text class="note" x="720.00" y="680.96" text-anchor="start">Design body depth parameter is 228 mm</text>
+</svg>

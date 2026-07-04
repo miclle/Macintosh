@@ -23,6 +23,11 @@
   or `exports/front_case_shell_face_labels.csv` unless the user explicitly asks.
 - Front I/O details, front badge details, LED/button details, and unsupported
   decorative parts have been removed from the current model.
+- `scripts/generate_svg_drawings.py` intentionally generates a six-view
+  dimension sheet from dimensional layout rules. It is not a FreeCAD TechDraw
+  projection. When model parameters or feature positions change in
+  `scripts/generate_macintosh_case.py`, keep the SVG generator's mirrored
+  constants and formulas in sync.
 
 ## Commands
 
@@ -36,6 +41,12 @@ Regenerate point labels and point CSV:
 
 ```sh
 freecadcmd scripts/annotate_point_labels.py
+```
+
+Regenerate the SVG drawing sheet:
+
+```sh
+python scripts/generate_svg_drawings.py
 ```
 
 Run tests:
@@ -58,5 +69,5 @@ find models -name '*.FCBak' -type f -delete
   inspection for face bounding boxes before changing cleanup rules.
 - Prefer changing shared cleanup rules when both the main model and point-label
   model must show the same cleaned base geometry.
-- Stage only the relevant scripts, tests, generated FCStd/STEP/CSV files, and
-  docs for the requested change. Leave unrelated worktree changes alone.
+- Stage only the relevant scripts, tests, generated FCStd/STEP/CSV/SVG files,
+  and docs for the requested change. Leave unrelated worktree changes alone.
