@@ -2,10 +2,9 @@
 
 The model follows the user's latest reference photos: split front/rear main
 shells, slanted front face, lower front lip that projects forward, slightly
-lower rear top with clipped back corners, a recessed top carry handle, side
-vents, modern front I/O, and a removable bottom plate for installing the LCD,
-HDMI driver board, speakers, and battery. The LCD is retained from inside the
-front shell with integral screw bosses around the screen opening.
+lower rear top with clipped back corners, a recessed top carry handle, and side
+vents. The LCD is retained from inside the front shell with integral screw
+bosses around the screen opening.
 """
 
 from __future__ import annotations
@@ -67,7 +66,6 @@ class Params:
     rear_side_vent_slot_height: float = 2.4
 
     io_z: float = 50.0
-    bottom_plate_thickness: float = 4.0
     lower_service_panel_height: float = 42.0
 
 
@@ -115,7 +113,6 @@ MAIN_SHELL_NAMES = {"front_case_shell", "rear_case_shell"}
 OBJECT_LABELS_ZH = {
     "front_case_shell": "前半主外壳",
     "rear_case_shell": "后半主外壳",
-    "removable_bottom_plate": "可拆卸底板",
     "sloped_white_screen_bezel_surface": "白色屏幕斜面边框",
     "sloped_black_lcd_bezel_visual": "黑色 LCD 斜面边框",
     "lcd_dark_glass_visual": "LCD 深色玻璃",
@@ -532,14 +529,6 @@ def make_main_shell():
         inner_bottom_z,
     )
 
-    bottom_service_opening = rounded_box(
-        P.body_width - 42,
-        P.body_depth - 54,
-        24,
-        1.0,
-        App.Vector(-P.body_width / 2.0 + 21, 24, -8),
-    )
-
     screen_cut_y = front_y_at(P.screen_z) + screen_bezel_recess_depth() - P.screen_cut_bezel_overlap
     screen_cut_depth = P.front_inner_relief_depth - screen_bezel_recess_depth() + P.screen_cut_bezel_overlap
     screen_cut = slanted_box(
@@ -571,7 +560,7 @@ def make_main_shell():
     screen_bezel_recess_cut = make_screen_bezel_recess_cut()
     screen_bottom_bezel_seal = make_screen_bottom_bezel_seal()
     shell = outer.cut(inner)
-    for cutter in (bottom_service_opening, lower_front_inner_wall_cut, front_inner_relief_cut, screen_bezel_recess_cut):
+    for cutter in (lower_front_inner_wall_cut, front_inner_relief_cut, screen_bezel_recess_cut):
         shell = shell.cut(cutter)
     shell = shell.fuse(screen_bottom_bezel_seal)
     shell = shell.cut(screen_cut)
@@ -612,22 +601,6 @@ def make_main_shell():
     rear_case = case.common(split_mask_from_profile(split_profile, "rear"))
     rear_case = rear_case.removeSplitter()
     return front_case, rear_case
-
-
-def make_bottom_plate():
-    plate = rounded_box(
-        P.body_width - 48,
-        P.body_depth - 58,
-        P.bottom_plate_thickness,
-        1.0,
-        App.Vector(-P.body_width / 2.0 + 24, 28, -P.bottom_plate_thickness),
-    )
-    for x in (-P.body_width / 2.0 + 44, P.body_width / 2.0 - 44):
-        for y in (48, P.body_depth - 44):
-            plate = plate.cut(cyl_z(1.9, P.bottom_plate_thickness + 2, x, y, -P.bottom_plate_thickness - 1))
-    for i in range(4):
-        plate = plate.cut(box(30, 1.8, P.bottom_plate_thickness + 2, -75 + i * 40, P.body_depth - 80, -P.bottom_plate_thickness - 1))
-    return soft_edges(plate, 0.45)
 
 
 def add_front_visuals(doc, colors):
@@ -711,7 +684,6 @@ def main() -> None:
     )
     add_shape(doc, "front_case_shell", front_case, colors["main_shell"])
     add_shape(doc, "rear_case_shell", rear_case, colors["main_shell"])
-    add_shape(doc, "removable_bottom_plate", make_bottom_plate(), colors["white"])
     add_front_visuals(doc, colors)
     gui_metadata = capture_gui_metadata(model_path)
 

@@ -27,6 +27,7 @@ REMOVED_REAR_FEATURES = {
     "front_left_integral_foot",
     "front_right_integral_foot",
     "rear_bottom_plate_seam",
+    "removable_bottom_plate",
 }
 
 REMOVED_REAR_FEATURE_PREFIXES = (
@@ -82,6 +83,14 @@ class RemovedFeatureTest(unittest.TestCase):
         self.assertIn("vent_length = rear_side_vent_length()", source)
         self.assertIn("vent_z = P.rear_side_vent_bottom_margin + row * P.rear_side_vent_row_spacing", source)
         self.assertNotIn("box(3.0, 145, 2.4, x, 72, 32 + row * 7)", source)
+
+    def test_rear_bottom_service_opening_is_not_cut(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "generate_macintosh_case.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertNotIn("bottom_service_opening", source)
+        self.assertNotIn("P.body_width - 42", source)
+        self.assertNotIn("P.body_depth - 54", source)
 
 
 if __name__ == "__main__":

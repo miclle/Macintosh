@@ -3,10 +3,9 @@
 FreeCAD model for a compact retro iPad LCD enclosure. The current version
 follows the latest reference photos: a slanted front face, lower front lip that
 projects forward, clean deep side body, slightly lowered rear top with clipped
-rear corners, deep recessed top carry handle, inset LCD opening, rainbow badge,
-modern front I/O, side vents, and separate front/rear shell parts with a
-removable bottom plate. It intentionally does not include a separate keyboard,
-mouse, stand, or dock.
+rear corners, deep recessed top carry handle, inset LCD opening, side vents,
+and separate front/rear shell parts with an integral closed rear bottom. It
+intentionally does not include a separate keyboard, mouse, stand, or dock.
 
 ## Generated files
 
@@ -26,12 +25,11 @@ The generated enclosure is:
 - Front face tilt: 7 degrees
 - Shell wall: 3 mm
 - Soft edge radius: 0.45 mm
-- Removable bottom plate: 4 mm
 
 ## Included model features
 
-- Printable front and rear main shell parts with a separate removable bottom
-  plate.
+- Printable front and rear main shell parts with the rear shell bottom closed
+  as an integral face.
 - Side split line with a lower vertical section parallel to the recessed front
   step, a short horizontal jog, and an upper section parallel to the front
   slope.
@@ -42,8 +40,7 @@ The generated enclosure is:
 - The lower front transition is a rear-set step below the front I/O recess
   instead of ending the slope at the LCD frame.
 - The LCD installs from inside the enclosure against the front shell, using
-  four integral screw bosses around the LCD opening; the removable bottom
-  opening remains the service access path.
+  four integral screw bosses around the LCD opening.
 - Deep side body with one continuous main top plane and clipped rear top
   corners.
 - Clean top surface with a narrower 98.6 x 128 x 51 mm recessed carry-handle
@@ -56,9 +53,6 @@ The generated enclosure is:
   relief pocket, leaving a 3 mm floor instead of an open slot.
 - Internal LCD retaining bosses: 4.2 mm boss radius, 1.35 mm screw pilot hole
   radius, 9 mm boss depth, positioned just outside the LCD opening.
-- Rainbow badge and modern front I/O strip with USB-A, SD, USB-C, and status
-  slit placeholders.
-- Lower front LED/button details.
 - Unsupported rear decorative parts are omitted.
 
 ## Regenerate
@@ -71,4 +65,4 @@ freecadcmd scripts/generate_macintosh_case.py
 
 Measure the real LCD metal frame and any optional modules before fabrication.
 Adjust the `Params` values in `scripts/generate_macintosh_case.py`, regenerate,
-then export/slice the main shell and bottom plate for your printer and material.
+then export/slice the front and rear shell parts for your printer and material.

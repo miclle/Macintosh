@@ -14,7 +14,7 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn('default="exports/front_case_shell_point_labels.csv"', source)
         self.assertIn('"front_case_shell"', source)
         self.assertIn('"rear_case_shell"', source)
-        self.assertIn('"removable_bottom_plate"', source)
+        self.assertNotIn('"removable_bottom_plate"', source)
         self.assertIn('"lcd_dark_glass_visual"', source)
         self.assertIn('default="P"', source)
 
@@ -180,6 +180,13 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn("and bbox.ZMin >= 190.0 - tolerance", source)
         self.assertIn("and abs(bbox.ZMax - 221.0) <= tolerance", source)
         self.assertNotIn("face.Area > 2000.0\\n            and abs(bbox.XMin - front_inner_left_x)", source)
+
+    def test_rear_bottom_floor_is_not_hidden(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "model_review_cleanup.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertNotIn("face.Area > 10000.0", source)
+        self.assertNotIn("rear_lower_plate_rim_back_y - tolerance", source)
 
     def test_front_rear_side_line_points_are_not_labeled(self) -> None:
         script = Path(__file__).resolve().parents[1] / "scripts" / "annotate_point_labels.py"

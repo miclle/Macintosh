@@ -21,7 +21,6 @@ from generate_macintosh_case import P, capture_gui_metadata, restore_gui_metadat
 DEFAULT_OBJECTS = [
     "front_case_shell",
     "rear_case_shell",
-    "removable_bottom_plate",
     "lcd_dark_glass_visual",
 ]
 
@@ -33,9 +32,7 @@ FULL_CORNER_OBJECTS = {
     "rear_case_shell",
 }
 
-BOUNDING_BOX_OBJECTS = {
-    "removable_bottom_plate",
-}
+BOUNDING_BOX_OBJECTS = set()
 
 
 def scaled(vector: App.Vector, factor: float) -> App.Vector:
@@ -146,7 +143,6 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
     rear_front_inner_y = 18.0
     rear_inner_floor_z = 14.0
     rear_lower_plate_rim_floor_z = 0.0
-    rear_lower_plate_rim_back_y = P.body_depth - 5.0
     rear_plate_baffle_top_z = 14.0
     rear_plate_baffle_left_x = -94.0
     rear_plate_baffle_right_x = 94.0
@@ -243,16 +239,6 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
             and abs(bbox.YMax - rear_front_inner_y) <= tolerance
             and abs(bbox.ZMin - rear_lower_plate_rim_floor_z) <= tolerance
             and abs(bbox.ZMax - rear_front_bottom_baffle_max_z) <= tolerance
-        ):
-            faces.append(face)
-        elif object_name == "rear_case_shell" and (
-            face.Area > 10000.0
-            and bbox.XMin <= -P.body_width / 2.0 + P.wall + tolerance
-            and bbox.XMax >= P.body_width / 2.0 - P.wall - tolerance
-            and bbox.YMin <= rear_front_inner_y + tolerance
-            and bbox.YMax >= rear_lower_plate_rim_back_y - tolerance
-            and abs(bbox.ZMin - rear_lower_plate_rim_floor_z) <= tolerance
-            and abs(bbox.ZMax - rear_lower_plate_rim_floor_z) <= tolerance
         ):
             faces.append(face)
         elif object_name == "rear_case_shell" and (
