@@ -35,6 +35,7 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn("front_inner_right_x = P.body_width / 2.0 - P.wall", source)
         self.assertIn("rear_inner_floor_z = 14.0", source)
         self.assertIn("rear_front_lower_strip_min_z = 58.0", source)
+        self.assertIn("rear_front_lower_horizontal_z = 58.0", source)
         self.assertIn("rear_upper_front_strip_min_z = inner_top_z", source)
         self.assertIn("FULL_CORNER_OBJECTS = {", source)
         self.assertIn('    "rear_case_shell",', source)
