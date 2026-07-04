@@ -36,7 +36,7 @@ The design envelope is:
 
 - Body: 230 x 228 x 275 mm
 - Front face tilt: 7 degrees
-- Shell wall: 3 mm
+- Shell wall: 4 mm
 - Soft edge radius: 0.45 mm
 
 The current generated review model has an actual visible envelope of roughly

@@ -15,7 +15,7 @@ class Params:
     body_width: float = 230.0
     body_depth: float = 228.0
     body_height: float = 275.0
-    wall: float = 3.0
+    wall: float = 4.0
     front_tilt_deg: float = -7.0
     screen_z: float = 92.0
     screen_flat_frame_width: float = 5.0

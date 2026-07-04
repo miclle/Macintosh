@@ -120,7 +120,7 @@
   <text class="dim-label" x="341.96" y="495.00" text-anchor="middle" transform="rotate(-90 341.96 495.00)">front slope span</text>
   <rect class="note-box" x="51.00" y="670.00" width="105.00" height="19.00"/>
   <text class="note" x="55.00" y="679.00" text-anchor="start">front tilt 7.0 deg</text>
-  <text class="note" x="55.00" y="685.00" text-anchor="start">wall 3.0 mm</text>
+  <text class="note" x="55.00" y="685.00" text-anchor="start">wall 4.0 mm</text>
   <text class="title" x="498.98" y="371.00" text-anchor="middle">Right side</text>
   <polyline class="edge" points="389.96,647.00 624.96,647.00 624.96,423.00 602.96,392.00 397.01,385.00 370.00,605.00 389.96,605.00 389.96,647.00"/>
   <rect class="feature" x="408.00" y="602.60" width="134.00" height="2.40"/>
@@ -152,10 +152,10 @@
   <text class="dim-label" x="656.96" y="495.00" text-anchor="middle" transform="rotate(-90 656.96 495.00)">front slope span</text>
   <rect class="note-box" x="366.00" y="670.00" width="105.00" height="19.00"/>
   <text class="note" x="370.00" y="679.00" text-anchor="start">front tilt 7.0 deg</text>
-  <text class="note" x="370.00" y="685.00" text-anchor="start">wall 3.0 mm</text>
+  <text class="note" x="370.00" y="685.00" text-anchor="start">wall 4.0 mm</text>
   <text class="title" x="835.00" y="41.00" text-anchor="middle">Top face</text>
   <rect class="edge" x="720.00" y="55.00" width="230.00" height="257.96"/>
-  <rect class="hidden" x="723.00" y="58.00" width="224.00" height="222.00"/>
+  <rect class="hidden" x="724.00" y="59.00" width="222.00" height="220.00"/>
   <rect class="feature" x="785.71" y="47.84" width="98.57" height="128.00"/>
   <text class="label" x="835.00" y="111.84" text-anchor="middle">recessed handle</text>
   <line class="dim-ext" x1="720.00" y1="312.96" x2="720.00" y2="330.96"/>
@@ -179,7 +179,7 @@
   <text class="note" x="720.00" y="350.96" text-anchor="start">Design body depth parameter is 228 mm</text>
   <text class="title" x="835.00" y="371.00" text-anchor="middle">Bottom face</text>
   <rect class="edge" x="720.00" y="385.00" width="230.00" height="257.96"/>
-  <rect class="hidden" x="723.00" y="388.00" width="224.00" height="222.00"/>
+  <rect class="hidden" x="724.00" y="389.00" width="222.00" height="220.00"/>
   <text class="label" x="835.00" y="513.98" text-anchor="middle">integral closed bottom face</text>
   <line class="dim-ext" x1="720.00" y1="642.96" x2="720.00" y2="660.96"/>
   <line class="dim-ext" x1="950.00" y1="642.96" x2="950.00" y2="660.96"/>
