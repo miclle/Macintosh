@@ -143,6 +143,7 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
     inner_right_x = P.body_width / 2.0 - P.wall
     rear_inner_y = P.body_depth - 16.0
     front_inner_left_x = -P.body_width / 2.0 + P.wall
+    front_inner_right_x = P.body_width / 2.0 - P.wall
     faces = []
     for face in shape.Faces:
         bbox = face.BoundBox
@@ -166,10 +167,30 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
             and bbox.ZMax >= inner_top_z - tolerance
         ):
             faces.append(face)
+        elif object_name == "rear_case_shell" and (
+            face.Area > 30000.0
+            and abs(bbox.XMin - inner_right_x) <= tolerance
+            and abs(bbox.XMax - inner_right_x) <= tolerance
+            and bbox.YMin <= P.wall
+            and bbox.YMax >= rear_inner_y - tolerance
+            and bbox.ZMin <= 14.0 + tolerance
+            and bbox.ZMax >= inner_top_z - tolerance
+        ):
+            faces.append(face)
         elif object_name == "front_case_shell" and (
             face.Area > 5000.0
             and abs(bbox.XMin - front_inner_left_x) <= tolerance
             and abs(bbox.XMax - front_inner_left_x) <= tolerance
+            and bbox.YMin < -20.0
+            and bbox.YMax > 20.0
+            and bbox.ZMin > 40.0
+            and bbox.ZMax > 250.0
+        ):
+            faces.append(face)
+        elif object_name == "front_case_shell" and (
+            face.Area > 5000.0
+            and abs(bbox.XMin - front_inner_right_x) <= tolerance
+            and abs(bbox.XMax - front_inner_right_x) <= tolerance
             and bbox.YMin < -20.0
             and bbox.YMax > 20.0
             and bbox.ZMin > 40.0
