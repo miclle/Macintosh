@@ -121,11 +121,18 @@ class PointLabelAnnotationTest(unittest.TestCase):
             (112.0, 212.0, 221.0),
             (112.0, 21.347217, 257.197210),
         }
+        rear_left_inner_side_points = {
+            (-112.0, 1.333333, 14.0),
+            (-112.0, 212.0, 14.0),
+            (-112.0, 212.0, 221.0),
+            (-112.0, 21.347217, 257.197210),
+        }
 
         self.assertTrue(front_left_inner_side_points.isdisjoint(actual_points_by_object["front_case_shell"]))
         self.assertTrue(front_right_inner_side_points.isdisjoint(actual_points_by_object["front_case_shell"]))
         self.assertTrue(rear_inner_back_wall_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
         self.assertTrue(rear_right_inner_side_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
+        self.assertTrue(rear_left_inner_side_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
 
 
 if __name__ == "__main__":
