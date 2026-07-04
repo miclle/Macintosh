@@ -14,6 +14,18 @@ REMOVED_REAR_LABELS = (
     "后侧底部接口舱底面",
 )
 
+TRANSLUCENT_SHELL_MODELS = (
+    "macintosh_ipad_lcd_case.FCStd",
+    "macintosh_ipad_lcd_case_front_point_labels.FCStd",
+)
+
+
+def view_provider_property_int(provider: ET.Element, property_name: str) -> int | None:
+    value = provider.find(f"./Properties/Property[@name='{property_name}']/Integer")
+    if value is None:
+        return None
+    return int(value.get("value"))
+
 
 class FcstdGuiMetadataTest(unittest.TestCase):
     def test_model_keeps_gui_metadata_without_removed_rear_features(self) -> None:
@@ -50,6 +62,23 @@ class FcstdGuiMetadataTest(unittest.TestCase):
             visibility = provider.find("./Properties/Property[@name='Visibility']/Bool")
             self.assertIsNotNone(visibility, name)
             self.assertEqual(visibility.get("value"), "true", name)
+
+    def test_front_and_rear_main_shells_are_translucent_for_point_labels(self) -> None:
+        models_dir = Path(__file__).resolve().parents[1] / "models"
+
+        for model_name in TRANSLUCENT_SHELL_MODELS:
+            with self.subTest(model=model_name):
+                with zipfile.ZipFile(models_dir / model_name) as archive:
+                    gui_document = ET.fromstring(archive.read("GuiDocument.xml"))
+
+                providers = {
+                    item.get("name"): item
+                    for item in gui_document.find("ViewProviderData")
+                    if item.tag == "ViewProvider"
+                }
+
+                self.assertEqual(view_provider_property_int(providers["front_case_shell"], "Transparency"), 35)
+                self.assertEqual(view_provider_property_int(providers["rear_case_shell"], "Transparency"), 35)
 
 
 if __name__ == "__main__":

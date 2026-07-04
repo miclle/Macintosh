@@ -90,6 +90,8 @@ def top_handle_recess_bottom_z() -> float:
 
 
 DOCUMENT_LABEL_ZH = "Macintosh iPad LCD 外壳"
+MAIN_SHELL_TRANSPARENCY = 35
+MAIN_SHELL_NAMES = {"front_case_shell", "rear_case_shell"}
 
 OBJECT_LABELS_ZH = {
     "front_case_shell": "前半主外壳",
@@ -168,6 +170,8 @@ def filter_gui_document(gui_document: bytes, object_names: set[str]) -> bytes:
             provider_data.remove(provider)
         elif provider.tag == "ViewProvider":
             ensure_visible_view_provider(provider)
+            if provider.get("name") in MAIN_SHELL_NAMES:
+                ensure_integer_view_property(provider, "Transparency", MAIN_SHELL_TRANSPARENCY)
 
     provider_names = {
         provider.get("name")
@@ -212,9 +216,31 @@ def ensure_visible_view_provider(provider: ET.Element) -> None:
     properties.set("Count", str(sum(1 for child in properties if child.tag == "Property")))
 
 
+def ensure_integer_view_property(provider: ET.Element, name: str, value: int) -> None:
+    properties = provider.find("Properties")
+    if properties is None:
+        properties = ET.SubElement(provider, "Properties", {"Count": "0", "TransientCount": "0"})
+
+    prop = properties.find(f"Property[@name='{name}']")
+    if prop is None:
+        prop = ET.SubElement(
+            properties,
+            "Property",
+            {"name": name, "type": "App::PropertyPercent", "status": "1"},
+        )
+    prop.clear()
+    prop.set("name", name)
+    prop.set("type", "App::PropertyPercent")
+    prop.set("status", "1")
+    ET.SubElement(prop, "Integer", {"value": str(value)})
+    properties.set("Count", str(sum(1 for child in properties if child.tag == "Property")))
+
+
 def make_visible_view_provider(name: str, tree_rank: int) -> ET.Element:
     provider = ET.Element("ViewProvider", {"name": name, "expanded": "0", "treeRank": str(tree_rank)})
     ensure_visible_view_provider(provider)
+    if name in MAIN_SHELL_NAMES:
+        ensure_integer_view_property(provider, "Transparency", MAIN_SHELL_TRANSPARENCY)
     return provider
 
 
@@ -690,6 +716,7 @@ def main() -> None:
 
     colors = {
         "white": (0.88, 0.90, 0.86, 0),
+        "main_shell": (0.88, 0.90, 0.86, MAIN_SHELL_TRANSPARENCY),
         "shadow": (0.66, 0.69, 0.65, 0),
         "black": (0.012, 0.012, 0.014, 0),
         "glass": (0.18, 0.22, 0.30, 30),
@@ -698,8 +725,8 @@ def main() -> None:
     }
 
     front_case, rear_case = make_main_shell()
-    add_shape(doc, "front_case_shell", front_case, colors["white"])
-    add_shape(doc, "rear_case_shell", rear_case, colors["white"])
+    add_shape(doc, "front_case_shell", front_case, colors["main_shell"])
+    add_shape(doc, "rear_case_shell", rear_case, colors["main_shell"])
     add_shape(doc, "removable_bottom_plate", make_bottom_plate(), colors["white"])
     add_front_visuals(doc, colors)
     gui_metadata = capture_gui_metadata(model_path)
