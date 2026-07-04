@@ -14,7 +14,7 @@ import Part
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from generate_macintosh_case import capture_gui_metadata, restore_gui_metadata
+from generate_macintosh_case import P, capture_gui_metadata, restore_gui_metadata, top_handle_recess_bottom_z
 
 
 DEFAULT_OBJECTS = [
@@ -135,6 +135,55 @@ def collect_prominent_key_points(shape, tolerance: float, object_name: str, min_
         if prominent_axes >= 2:
             filtered.append(item)
     return filtered
+
+
+def redundant_rear_inner_top_faces(shape, tolerance: float):
+    inner_top_z = top_handle_recess_bottom_z() - P.top_handle_recess_floor_thickness
+    inner_left_x = -P.body_width / 2.0 + P.wall
+    inner_right_x = P.body_width / 2.0 - P.wall
+    rear_inner_y = P.body_depth - 16.0
+    faces = []
+    for face in shape.Faces:
+        bbox = face.BoundBox
+        if (
+            face.Area > (inner_right_x - inner_left_x) * 100.0
+            and abs(bbox.ZMin - inner_top_z) <= tolerance
+            and abs(bbox.ZMax - inner_top_z) <= tolerance
+            and bbox.XMin <= inner_left_x + tolerance
+            and bbox.XMax >= inner_right_x - tolerance
+            and bbox.YMin > P.wall
+            and abs(bbox.YMax - rear_inner_y) <= tolerance
+        ):
+            faces.append(face)
+    return faces
+
+
+def rear_review_shape_without_redundant_inner_top_face(shape, tolerance: float):
+    faces = redundant_rear_inner_top_faces(shape, tolerance)
+    if not faces:
+        return shape
+    try:
+        return shape.removeShape(faces)
+    except Exception:
+        return shape
+
+
+def redundant_rear_inner_top_point_keys(shape, tolerance: float) -> set[tuple[int, int, int]]:
+    keys = set()
+    for face in redundant_rear_inner_top_faces(shape, tolerance):
+        for vertex in face.Vertexes:
+            keys.add(vertex_key(vertex.Point, tolerance))
+    return keys
+
+
+def remove_rear_redundant_inner_top_points(
+    points: list[dict[str, object]],
+    redundant_point_keys: set[tuple[int, int, int]],
+    tolerance: float,
+) -> list[dict[str, object]]:
+    if not redundant_point_keys:
+        return points
+    return [item for item in points if vertex_key(item["point"], tolerance) not in redundant_point_keys]
 
 
 def point_distance(a: App.Vector, b: App.Vector) -> float:
@@ -260,16 +309,25 @@ def annotate_points(
 
     key_points = []
     for target in targets:
+        shape = target.Shape
+        redundant_point_keys = set()
+        if target.Name == "rear_case_shell":
+            redundant_point_keys = redundant_rear_inner_top_point_keys(shape, tolerance)
+            shape = rear_review_shape_without_redundant_inner_top_face(shape, tolerance)
+            target.Shape = shape
+
         if target.Name in FULL_CORNER_OBJECTS:
-            points = collect_key_points(target.Shape, tolerance, target.Name)
+            points = collect_key_points(shape, tolerance, target.Name)
+            if target.Name == "rear_case_shell":
+                points = remove_rear_redundant_inner_top_points(points, redundant_point_keys, tolerance)
             key_points.extend(merge_chamfer_points(points, tolerance, chamfer_merge_distance))
         elif target.Name in SHELL_OBJECTS:
-            points = collect_prominent_key_points(target.Shape, tolerance, target.Name, shell_min_axis_count)
+            points = collect_prominent_key_points(shape, tolerance, target.Name, shell_min_axis_count)
             key_points.extend(merge_chamfer_points(points, tolerance, chamfer_merge_distance))
         elif target.Name in BOUNDING_BOX_OBJECTS:
-            key_points.extend(collect_bounding_box_points(target.Shape, target.Name))
+            key_points.extend(collect_bounding_box_points(shape, target.Name))
         else:
-            key_points.extend(collect_key_points(target.Shape, tolerance, target.Name))
+            key_points.extend(collect_key_points(shape, tolerance, target.Name))
 
     os.makedirs(os.path.dirname(csv_path), exist_ok=True)
     with open(csv_path, "w", newline="", encoding="utf-8") as handle:
