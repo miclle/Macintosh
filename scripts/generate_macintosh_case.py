@@ -610,18 +610,6 @@ def add_front_visuals(doc, colors):
     add_shape(doc, "lcd_dark_glass_visual", slanted_box(P.lcd_width, 0.8, P.lcd_height, -P.lcd_width / 2.0, inner_y, P.screen_z), glass)
 
 
-def save_preview(preview_path: str) -> None:
-    try:
-        import FreeCADGui as Gui
-
-        Gui.ActiveDocument.ActiveView.viewIsometric()
-        Gui.SendMsgToActiveView("ViewFit")
-        Gui.ActiveDocument.ActiveView.saveImage(preview_path, 1400, 1000, "White")
-        print(f"Saved {preview_path}")
-    except Exception as exc:
-        print(f"Preview not saved: {exc}")
-
-
 def strip_trailing_whitespace(path: str) -> None:
     with open(path, "r", encoding="utf-8") as handle:
         lines = handle.readlines()
@@ -654,7 +642,6 @@ def main() -> None:
     repo_dir = os.path.dirname(script_dir)
     model_path = os.path.join(repo_dir, "models", "macintosh_ipad_lcd_case.FCStd")
     step_path = os.path.join(repo_dir, "exports", "macintosh_ipad_lcd_case.step")
-    preview_path = os.path.join(repo_dir, "exports", "macintosh_ipad_lcd_case_preview.png")
 
     os.makedirs(os.path.dirname(model_path), exist_ok=True)
     os.makedirs(os.path.dirname(step_path), exist_ok=True)
@@ -710,7 +697,6 @@ def main() -> None:
     print(f"Body: {P.body_width:.1f} x {P.body_depth:.1f} x {P.body_height:.1f} mm")
     print(f"LCD opening: {P.lcd_width:.1f} x {P.lcd_height:.1f} mm")
     print(f"Front tilt: {abs(P.front_tilt_deg):.1f} deg")
-    save_preview(preview_path)
     set_default_front_view(doc)
     doc.save()
     restore_gui_metadata(model_path, gui_metadata, {obj.Name for obj in doc.Objects})
