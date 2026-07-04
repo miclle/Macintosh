@@ -333,16 +333,6 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
         ):
             faces.append(face)
         elif object_name == "front_case_shell" and (
-            face.Area > 500.0
-            and bbox.XMin <= -P.body_width / 2.0 + P.wall + tolerance
-            and bbox.XMax >= P.body_width / 2.0 - P.wall - tolerance
-            and abs(bbox.YMin - front_lower_outer_back_y) <= tolerance
-            and abs(bbox.YMax - front_lower_outer_back_y) <= tolerance
-            and bbox.ZMin <= P.wall + tolerance
-            and bbox.ZMax >= 40.0 - tolerance
-        ):
-            faces.append(face)
-        elif object_name == "front_case_shell" and (
             face.Area > 1000.0
             and bbox.XMin <= front_inner_left_x + tolerance
             and bbox.XMax >= front_inner_right_x - tolerance

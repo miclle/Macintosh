@@ -160,6 +160,7 @@ class PointLabelAnnotationTest(unittest.TestCase):
 
         self.assertNotIn("and bbox.YMin <= -8.0 + tolerance", source)
         self.assertNotIn("and abs(bbox.YMin - front_lower_front_y) <= tolerance", source)
+        self.assertNotIn("and abs(bbox.YMin - front_lower_outer_back_y) <= tolerance", source)
 
 
 if __name__ == "__main__":
