@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import sys
 import tempfile
 import zipfile
 from dataclasses import dataclass
@@ -20,6 +21,10 @@ import xml.etree.ElementTree as ET
 
 import FreeCAD as App
 import Part
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import model_review_cleanup
 
 
 @dataclass(frozen=True)
@@ -54,6 +59,12 @@ class Params:
     top_handle_recess_depth_scale: float = 1.5
     top_handle_recess_length: float = 128.0
     top_handle_recess_floor_thickness: float = 3.0
+    rear_side_vent_panel_front_y: float = 18.0
+    rear_side_vent_horizontal_margin: float = 38.0
+    rear_side_vent_bottom_margin: float = 42.0
+    rear_side_vent_row_spacing: float = 8.0
+    rear_side_vent_slot_width: float = 3.0
+    rear_side_vent_slot_height: float = 2.4
 
     io_z: float = 50.0
     bottom_plate_thickness: float = 4.0
@@ -87,6 +98,14 @@ def top_handle_recess_depth() -> float:
 
 def top_handle_recess_bottom_z() -> float:
     return P.body_height - top_handle_recess_depth()
+
+
+def rear_side_vent_y_origin() -> float:
+    return P.rear_side_vent_panel_front_y + P.rear_side_vent_horizontal_margin
+
+
+def rear_side_vent_length() -> float:
+    return P.body_depth - P.rear_side_vent_panel_front_y - 2 * P.rear_side_vent_horizontal_margin
 
 
 DOCUMENT_LABEL_ZH = "Macintosh iPad LCD 外壳"
@@ -563,9 +582,12 @@ def make_main_shell():
     shell = shell.fuse(lcd_mounts)
 
     # Actual side vent openings, cut through both side walls.
+    vent_y = rear_side_vent_y_origin()
+    vent_length = rear_side_vent_length()
     for x in (-P.body_width / 2.0 - 1.2, P.body_width / 2.0 - 1.2):
         for row in range(6):
-            shell = shell.cut(box(3.0, 145, 2.4, x, 72, 32 + row * 7))
+            vent_z = P.rear_side_vent_bottom_margin + row * P.rear_side_vent_row_spacing
+            shell = shell.cut(box(P.rear_side_vent_slot_width, vent_length, P.rear_side_vent_slot_height, x, vent_y, vent_z))
 
     rear_io_column_cut = rounded_box(
         22,
@@ -681,6 +703,12 @@ def main() -> None:
     }
 
     front_case, rear_case = make_main_shell()
+    front_case = model_review_cleanup.review_shape_without_redundant_faces(
+        "front_case_shell", front_case, P, top_handle_recess_bottom_z, 0.001
+    )
+    rear_case = model_review_cleanup.review_shape_without_redundant_faces(
+        "rear_case_shell", rear_case, P, top_handle_recess_bottom_z, 0.001
+    )
     add_shape(doc, "front_case_shell", front_case, colors["main_shell"])
     add_shape(doc, "rear_case_shell", rear_case, colors["main_shell"])
     add_shape(doc, "removable_bottom_plate", make_bottom_plate(), colors["white"])

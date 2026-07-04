@@ -14,6 +14,7 @@ import Part
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import model_review_cleanup
 from generate_macintosh_case import P, capture_gui_metadata, restore_gui_metadata, top_handle_recess_bottom_z
 
 
@@ -539,9 +540,16 @@ def annotate_points(
     key_points = []
     for target in targets:
         shape = target.Shape
-        redundant_point_keys = redundant_review_point_keys(target.Name, shape, tolerance)
+        redundant_faces = model_review_cleanup.redundant_review_faces(target.Name, shape, P, top_handle_recess_bottom_z, tolerance)
+        redundant_point_keys = {
+            vertex_key(vertex.Point, tolerance)
+            for face in redundant_faces
+            for vertex in face.Vertexes
+        }
         if redundant_point_keys:
-            shape = review_shape_without_redundant_faces(target.Name, shape, tolerance)
+            shape = model_review_cleanup.review_shape_without_redundant_faces(
+                target.Name, shape, P, top_handle_recess_bottom_z, tolerance
+            )
             target.Shape = shape
 
         if target.Name in FULL_CORNER_OBJECTS:

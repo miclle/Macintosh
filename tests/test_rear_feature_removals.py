@@ -68,6 +68,21 @@ class RemovedFeatureTest(unittest.TestCase):
         self.assertNotIn('("right", P.body_width / 2.0 - 0.6)', source)
         self.assertNotIn("P.body_width / 2.0 - 52", source)
 
+    def test_rear_side_vents_use_balanced_margins(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "generate_macintosh_case.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn("rear_side_vent_panel_front_y: float = 18.0", source)
+        self.assertIn("rear_side_vent_horizontal_margin: float = 38.0", source)
+        self.assertIn("rear_side_vent_bottom_margin: float = 42.0", source)
+        self.assertIn("rear_side_vent_row_spacing: float = 8.0", source)
+        self.assertIn("def rear_side_vent_y_origin() -> float:", source)
+        self.assertIn("def rear_side_vent_length() -> float:", source)
+        self.assertIn("vent_y = rear_side_vent_y_origin()", source)
+        self.assertIn("vent_length = rear_side_vent_length()", source)
+        self.assertIn("vent_z = P.rear_side_vent_bottom_margin + row * P.rear_side_vent_row_spacing", source)
+        self.assertNotIn("box(3.0, 145, 2.4, x, 72, 32 + row * 7)", source)
+
 
 if __name__ == "__main__":
     unittest.main()
