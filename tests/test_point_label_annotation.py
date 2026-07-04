@@ -148,6 +148,14 @@ class PointLabelAnnotationTest(unittest.TestCase):
             (112.0, 18.0, 58.0),
             (112.0, 18.0, 63.575516),
         }
+        rear_upper_front_sloped_panel_unique_points = {
+            (-111.0, 38.329296, 221.0),
+            (111.0, 38.329296, 221.0),
+        }
+        rear_upper_front_cap_panel_unique_points = {
+            (-111.0, 42.536387, 255.264002),
+            (111.0, 42.536387, 255.264002),
+        }
 
         self.assertTrue(front_left_inner_side_points.isdisjoint(actual_points_by_object["front_case_shell"]))
         self.assertTrue(front_right_inner_side_points.isdisjoint(actual_points_by_object["front_case_shell"]))
@@ -155,6 +163,20 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertTrue(rear_right_inner_side_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
         self.assertTrue(rear_left_inner_side_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
         self.assertTrue(rear_front_inner_strip_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
+        self.assertTrue(rear_upper_front_sloped_panel_unique_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
+        self.assertTrue(rear_upper_front_cap_panel_unique_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
+
+        cleanup_script = Path(__file__).resolve().parents[1] / "scripts" / "model_review_cleanup.py"
+        cleanup_source = cleanup_script.read_text(encoding="utf-8")
+        self.assertIn("rear_upper_front_sloped_panel_min_y = 38.0", cleanup_source)
+        self.assertIn("rear_upper_front_sloped_panel_max_z = 256.0", cleanup_source)
+        self.assertIn("rear_upper_front_cap_panel_min_y = 25.0", cleanup_source)
+        self.assertIn("rear_upper_front_cap_panel_max_z = 258.0", cleanup_source)
+        self.assertIn("front_lower_inner_floor_back_y = -6.0", cleanup_source)
+        self.assertIn("front_lower_inner_floor_front_y = 18.0", cleanup_source)
+        self.assertIn("front_lower_inner_back_wall_y = -6.0", cleanup_source)
+        self.assertIn("front_lower_inner_left_wall_x = front_inner_left_x", cleanup_source)
+        self.assertIn("front_lower_inner_right_wall_x = front_inner_right_x", cleanup_source)
 
     def test_front_lower_shell_closure_faces_are_not_hidden(self) -> None:
         script = Path(__file__).resolve().parents[1] / "scripts" / "model_review_cleanup.py"
