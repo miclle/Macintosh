@@ -22,18 +22,6 @@ DEFAULT_OBJECTS = [
     "rear_case_shell",
     "removable_bottom_plate",
     "lcd_dark_glass_visual",
-    "front_io_recess_shadow",
-    "front_usb_a_left",
-    "front_usb_a_right",
-    "front_sd_slot",
-    "front_usb_c_slot",
-    "front_small_status_slit",
-    "front_badge_white_backing",
-    "front_rainbow_badge_stripe_1",
-    "front_rainbow_badge_stripe_2",
-    "front_rainbow_badge_stripe_3",
-    "front_rainbow_badge_stripe_4",
-    "front_rainbow_badge_stripe_5",
 ]
 
 SHELL_OBJECTS = {

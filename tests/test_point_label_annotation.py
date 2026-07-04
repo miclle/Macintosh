@@ -16,7 +16,6 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn('"rear_case_shell"', source)
         self.assertIn('"removable_bottom_plate"', source)
         self.assertIn('"lcd_dark_glass_visual"', source)
-        self.assertIn('"front_usb_a_left"', source)
         self.assertIn('default="P"', source)
 
     def test_point_label_script_labels_component_corners_without_full_shell_clutter(self) -> None:

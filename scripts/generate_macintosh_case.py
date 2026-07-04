@@ -100,15 +100,6 @@ OBJECT_LABELS_ZH = {
     "sloped_white_screen_bezel_surface": "白色屏幕斜面边框",
     "sloped_black_lcd_bezel_visual": "黑色 LCD 斜面边框",
     "lcd_dark_glass_visual": "LCD 深色玻璃",
-    "front_io_recess_shadow": "前侧接口凹槽阴影",
-    "front_usb_a_left": "前侧左 USB-A 口",
-    "front_usb_a_right": "前侧右 USB-A 口",
-    "front_sd_slot": "前侧 SD 卡槽",
-    "front_usb_c_slot": "前侧 USB-C 槽",
-    "front_small_status_slit": "前侧小状态灯缝",
-    "front_badge_white_backing": "前侧徽标白色底板",
-    "lower_panel_small_led": "下方面板小 LED",
-    "lower_panel_round_button": "下方面板圆形按钮",
     "design_parameters": "设计参数",
 }
 
@@ -116,13 +107,6 @@ OBJECT_LABELS_ZH = {
 def chinese_label_for(name: str) -> str:
     if name in OBJECT_LABELS_ZH:
         return OBJECT_LABELS_ZH[name]
-
-    numbered_prefixes = (
-        ("front_rainbow_badge_stripe_", "前侧彩虹徽标条"),
-    )
-    for prefix, label in numbered_prefixes:
-        if name.startswith(prefix):
-            return f"{label} {name.removeprefix(prefix)}"
 
     return name
 
@@ -548,8 +532,6 @@ def make_main_shell():
         P.screen_z,
     )
 
-    io_cut = slanted_box(126, 18, 27, -20, front_y_at(P.io_z) - 12, P.io_z - 4)
-
     handle_width = top_handle_recess_width()
     handle_depth = top_handle_recess_depth()
     handle_cut = rounded_box(
@@ -574,7 +556,7 @@ def make_main_shell():
         shell = shell.cut(cutter)
     shell = shell.fuse(screen_bottom_bezel_seal)
     shell = shell.cut(screen_cut)
-    for cutter in (io_cut, handle_cut):
+    for cutter in (handle_cut,):
         shell = shell.cut(cutter)
 
     lcd_mounts = make_lcd_internal_mounts()
@@ -627,37 +609,10 @@ def make_bottom_plate():
 
 
 def add_front_visuals(doc, colors):
-    white = colors["white"]
-    shadow = colors["shadow"]
-    black = colors["black"]
     glass = colors["glass"]
 
     inner_y = front_y_at(P.screen_z) + screen_bezel_recess_depth()
     add_shape(doc, "lcd_dark_glass_visual", slanted_box(P.lcd_width, 0.8, P.lcd_height, -P.lcd_width / 2.0, inner_y, P.screen_z), glass)
-
-    add_shape(doc, "front_io_recess_shadow", slanted_box(126, 0.8, 26, -20, front_y_at(P.io_z) - 1.8, P.io_z - 3), shadow)
-    add_shape(doc, "front_usb_a_left", slanted_box(22, 0.45, 10, -12, front_y_at(P.io_z + 4) - 2.4, P.io_z + 4), black)
-    add_shape(doc, "front_usb_a_right", slanted_box(22, 0.45, 10, 21, front_y_at(P.io_z + 4) - 2.4, P.io_z + 4), black)
-    add_shape(doc, "front_sd_slot", slanted_box(34, 0.45, 5.5, 54, front_y_at(P.io_z + 5) - 2.5, P.io_z + 5), black)
-    add_shape(doc, "front_usb_c_slot", slanted_box(15, 0.45, 6, 92, front_y_at(P.io_z + 15) - 2.5, P.io_z + 15), black)
-    add_shape(doc, "front_small_status_slit", slanted_box(12, 0.45, 3.5, 82, front_y_at(P.io_z + 17) - 2.6, P.io_z + 17), black)
-
-    badge_x = -P.body_width / 2.0 + 47
-    badge_z = P.io_z - 4
-    add_shape(doc, "front_badge_white_backing", slanted_box(23, 0.7, 28, badge_x - 2, front_y_at(badge_z) - 2.4, badge_z - 2), (0.80, 0.81, 0.78, 0))
-    rainbow = [
-        (0.43, 0.70, 0.23, 0),
-        (0.93, 0.72, 0.18, 0),
-        (0.93, 0.42, 0.18, 0),
-        (0.83, 0.20, 0.24, 0),
-        (0.33, 0.52, 0.88, 0),
-    ]
-    for i, color in enumerate(rainbow):
-        add_shape(doc, f"front_rainbow_badge_stripe_{i + 1}", slanted_box(19, 0.45, 4.4, badge_x, front_y_at(badge_z + i * 4.4) - 3.0, badge_z + i * 4.4), color)
-
-    lower_front_y = front_y_at(47) - 0.8
-    add_shape(doc, "lower_panel_small_led", cyl_y(2.0, 1.0, 50, lower_front_y - 1.2, 24), (0.95, 0.96, 0.90, 0))
-    add_shape(doc, "lower_panel_round_button", cyl_y(4.0, 1.0, 84, lower_front_y - 1.2, 24), black)
 
 
 def save_preview(preview_path: str) -> None:
