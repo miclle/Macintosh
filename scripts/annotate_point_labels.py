@@ -50,6 +50,18 @@ def vertex_key(point: App.Vector, tolerance: float) -> tuple[int, int, int]:
     )
 
 
+def front_rear_side_line_point_keys(tolerance: float) -> set[tuple[int, int, int]]:
+    return {
+        (
+            round(x / tolerance),
+            round(y / tolerance),
+            round(z / tolerance),
+        )
+        for x in (-P.body_width / 2.0 + P.wall, P.body_width / 2.0 - P.wall)
+        for y, z in ((18.0, 193.739107), (18.0, 221.0))
+    }
+
+
 def offset_direction(point: App.Vector, shape) -> App.Vector:
     center = shape.BoundBox.Center
     direction = point - center
@@ -546,6 +558,8 @@ def annotate_points(
             for face in redundant_faces
             for vertex in face.Vertexes
         }
+        if target.Name == "front_case_shell":
+            redundant_point_keys.update(front_rear_side_line_point_keys(tolerance))
         if redundant_point_keys:
             shape = model_review_cleanup.review_shape_without_redundant_faces(
                 target.Name, shape, P, top_handle_recess_bottom_z, tolerance

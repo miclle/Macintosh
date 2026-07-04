@@ -172,6 +172,24 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn("and abs(bbox.ZMin) <= tolerance", source)
         self.assertIn("and bbox.ZMax >= 58.0 - tolerance", source)
 
+    def test_front_upper_rear_side_triangles_are_hidden_without_side_faces(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "model_review_cleanup.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn("40.0 <= face.Area <= 50.0", source)
+        self.assertIn("and bbox.ZMin >= 190.0 - tolerance", source)
+        self.assertIn("and abs(bbox.ZMax - 221.0) <= tolerance", source)
+        self.assertNotIn("face.Area > 2000.0\\n            and abs(bbox.XMin - front_inner_left_x)", source)
+
+    def test_front_rear_side_line_points_are_not_labeled(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "annotate_point_labels.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn("def front_rear_side_line_point_keys(tolerance: float)", source)
+        self.assertIn("193.739107", source)
+        self.assertIn("(18.0, 221.0)", source)
+        self.assertIn("redundant_point_keys.update(front_rear_side_line_point_keys(tolerance))", source)
+
 
 if __name__ == "__main__":
     unittest.main()
