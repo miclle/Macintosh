@@ -167,6 +167,8 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
     front_lower_bottom_floor_z = 0.0
     front_lower_inner_floor_z = 14.0
     front_lower_inner_back_y = -7.0
+    front_lower_side_remnant_min_z = 39.0
+    front_lower_side_remnant_max_y = 17.5
     front_lower_front_y = 18.0
     front_lower_outer_back_y = -10.0
     faces = []
@@ -387,6 +389,18 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
             and bbox.YMin <= front_lower_inner_back_y + tolerance
             and bbox.YMax >= front_lower_front_y - tolerance
             and bbox.ZMin <= front_lower_inner_floor_z + tolerance
+            and bbox.ZMax >= 58.0 - tolerance
+            and (
+                abs(bbox.XMin - front_inner_left_x) <= tolerance
+                or abs(bbox.XMax - front_inner_right_x) <= tolerance
+            )
+        ):
+            faces.append(face)
+        elif object_name == "front_case_shell" and (
+            face.Area > 300.0
+            and bbox.YMin <= front_lower_inner_back_y + tolerance
+            and bbox.YMax <= front_lower_side_remnant_max_y + tolerance
+            and bbox.ZMin >= front_lower_side_remnant_min_z - tolerance
             and bbox.ZMax >= 58.0 - tolerance
             and (
                 abs(bbox.XMin - front_inner_left_x) <= tolerance

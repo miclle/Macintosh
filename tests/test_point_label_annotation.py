@@ -36,6 +36,7 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn("front_lower_bottom_floor_z = 0.0", source)
         self.assertIn("front_lower_inner_floor_z = 14.0", source)
         self.assertIn("front_lower_inner_back_y = -7.0", source)
+        self.assertIn("front_lower_side_remnant_min_z = 39.0", source)
         self.assertIn("rear_inner_floor_z = 14.0", source)
         self.assertIn("rear_lower_plate_rim_floor_z = 0.0", source)
         self.assertIn("rear_plate_baffle_top_z = 14.0", source)
