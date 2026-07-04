@@ -157,12 +157,20 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertTrue(rear_front_inner_strip_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
 
     def test_front_lower_shell_closure_faces_are_not_hidden(self) -> None:
-        script = Path(__file__).resolve().parents[1] / "scripts" / "annotate_point_labels.py"
+        script = Path(__file__).resolve().parents[1] / "scripts" / "model_review_cleanup.py"
         source = script.read_text(encoding="utf-8")
 
         self.assertNotIn("and bbox.YMin <= -8.0 + tolerance", source)
-        self.assertNotIn("and abs(bbox.YMin - front_lower_front_y) <= tolerance", source)
         self.assertNotIn("and abs(bbox.YMin - front_lower_outer_back_y) <= tolerance", source)
+
+    def test_front_rear_lower_strip_is_hidden(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "model_review_cleanup.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn("and abs(bbox.YMin - front_lower_front_y) <= tolerance", source)
+        self.assertIn("and abs(bbox.YMax - front_lower_front_y) <= tolerance", source)
+        self.assertIn("and abs(bbox.ZMin) <= tolerance", source)
+        self.assertIn("and bbox.ZMax >= 58.0 - tolerance", source)
 
 
 if __name__ == "__main__":

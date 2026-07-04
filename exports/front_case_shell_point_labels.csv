@@ -3,151 +3,149 @@ P001,front_case_shell,-114.000000,18.000000,1.000000,chamfer_merge:2
 P002,front_case_shell,114.000000,18.000000,1.000000,chamfer_merge:2
 P003,front_case_shell,-113.666667,-8.666667,1.333333,chamfer_merge:3
 P004,front_case_shell,113.666667,-8.666667,1.333333,chamfer_merge:3
-P005,front_case_shell,-112.000000,18.000000,14.000000,F003
-P006,front_case_shell,112.000000,18.000000,14.000000,F003
-P007,front_case_shell,-115.000000,-8.000000,40.000000,F007 F013 F014
-P008,front_case_shell,115.000000,-8.000000,40.000000,F010 F019 F020
-P009,front_case_shell,-115.000000,1.333333,58.000000,F007 F008 F018
-P010,front_case_shell,-112.000000,1.333333,58.000000,F008 F018
-P011,front_case_shell,112.000000,1.333333,58.000000,F009 F018
-P012,front_case_shell,115.000000,1.333333,58.000000,F009 F010 F018
-P013,front_case_shell,-113.500000,17.657706,58.000000,chamfer_merge:2
-P014,front_case_shell,113.500000,17.657706,58.000000,chamfer_merge:2
-P015,front_case_shell,-112.000000,18.000000,58.000000,F003 F008
-P016,front_case_shell,112.000000,18.000000,58.000000,F003 F009
-P017,front_case_shell,-112.000000,-12.384412,85.060612,F054 F055
-P018,front_case_shell,112.000000,-12.384412,85.060612,F043 F044
-P019,front_case_shell,-112.000000,-21.384412,87.446598,F053
-P020,front_case_shell,112.000000,-21.384412,87.446598,F042
-P021,front_case_shell,-107.630472,-20.518896,87.968987,chamfer_merge:10
-P022,front_case_shell,107.630472,-20.518896,87.968987,chamfer_merge:10
-P023,front_case_shell,-109.000000,-12.384412,89.350000,F055 F068
-P024,front_case_shell,109.000000,-12.384412,89.350000,F044 F064
-P025,front_case_shell,-112.000000,-12.384412,90.939388,F055 F056
-P026,front_case_shell,112.000000,-12.384412,90.939388,F044 F045
-P027,front_case_shell,-109.000000,-12.384412,92.200000,F054 F055 F056
-P028,front_case_shell,109.000000,-12.384412,92.200000,F043 F044 F045
-P029,front_case_shell,-112.000000,18.000000,193.739107,F018 F032
-P030,front_case_shell,112.000000,18.000000,193.739107,F018 F030
-P031,front_case_shell,-112.000000,18.000000,221.000000,F032
-P032,front_case_shell,112.000000,18.000000,221.000000,F030
-P033,front_case_shell,-112.000000,8.243394,253.060612,F051 F052
-P034,front_case_shell,112.000000,8.243394,253.060612,F047 F048
-P035,front_case_shell,-111.115680,-0.756606,254.253605,chamfer_merge:2
-P036,front_case_shell,111.115680,-0.756606,254.253605,chamfer_merge:2
-P037,front_case_shell,-112.000000,-0.756606,255.446598,F057
-P038,front_case_shell,112.000000,-0.756606,255.446598,F046
-P039,front_case_shell,-107.768640,-0.756606,255.446598,F057 F074
-P040,front_case_shell,-104.836618,-0.756606,255.446598,F052 F057
-P041,front_case_shell,104.836618,-0.756606,255.446598,F046 F047
-P042,front_case_shell,107.768640,-0.756606,255.446598,F046 F073
-P043,front_case_shell,-109.000000,8.243394,257.350000,F051 F074
-P044,front_case_shell,109.000000,8.243394,257.350000,F048 F073
-P045,front_case_shell,-112.000000,8.243394,258.939388,F050 F051
-P046,front_case_shell,112.000000,8.243394,258.939388,F048 F049
-P047,rear_case_shell,-114.000000,18.000000,1.000000,chamfer_merge:2
-P048,rear_case_shell,114.000000,18.000000,1.000000,chamfer_merge:2
-P049,rear_case_shell,-113.666667,223.666667,1.333333,chamfer_merge:3
-P050,rear_case_shell,113.666667,223.666667,1.333333,chamfer_merge:3
-P051,rear_case_shell,-96.500000,225.000000,19.500000,chamfer_merge:2
-P052,rear_case_shell,96.500000,225.000000,19.500000,chamfer_merge:2
-P053,rear_case_shell,-96.333333,218.666667,19.666667,chamfer_merge:3
-P054,rear_case_shell,96.333333,218.666667,19.666667,chamfer_merge:3
-P055,rear_case_shell,-114.100000,56.000000,43.200000,chamfer_merge:2
-P056,rear_case_shell,-114.100000,56.000000,43.200000,chamfer_merge:2
-P057,rear_case_shell,114.400000,56.000000,43.200000,chamfer_merge:2
-P058,rear_case_shell,114.400000,56.000000,43.200000,chamfer_merge:2
-P059,rear_case_shell,-114.100000,190.000000,43.200000,chamfer_merge:2
-P060,rear_case_shell,-114.100000,190.000000,43.200000,chamfer_merge:2
-P061,rear_case_shell,114.400000,190.000000,43.200000,chamfer_merge:2
-P062,rear_case_shell,114.400000,190.000000,43.200000,chamfer_merge:2
-P063,rear_case_shell,-96.333333,218.666667,46.333333,chamfer_merge:3
-P064,rear_case_shell,96.333333,218.666667,46.333333,chamfer_merge:3
-P065,rear_case_shell,-96.500000,225.000000,46.500000,chamfer_merge:2
-P066,rear_case_shell,96.500000,225.000000,46.500000,chamfer_merge:2
-P067,rear_case_shell,-114.100000,56.000000,51.200000,chamfer_merge:2
-P068,rear_case_shell,-114.100000,56.000000,51.200000,chamfer_merge:2
-P069,rear_case_shell,114.400000,56.000000,51.200000,chamfer_merge:2
-P070,rear_case_shell,114.400000,56.000000,51.200000,chamfer_merge:2
-P071,rear_case_shell,-114.100000,190.000000,51.200000,chamfer_merge:2
-P072,rear_case_shell,-114.100000,190.000000,51.200000,chamfer_merge:2
-P073,rear_case_shell,114.400000,190.000000,51.200000,chamfer_merge:2
-P074,rear_case_shell,114.400000,190.000000,51.200000,chamfer_merge:2
-P075,rear_case_shell,-115.000000,1.333333,58.000000,F005 F010
-P076,rear_case_shell,-112.000000,1.333333,58.000000,F010
-P077,rear_case_shell,112.000000,1.333333,58.000000,F010
-P078,rear_case_shell,115.000000,1.333333,58.000000,F008 F010
-P079,rear_case_shell,-115.000000,18.000000,58.000000,F005
-P080,rear_case_shell,115.000000,18.000000,58.000000,F008
-P081,rear_case_shell,-114.100000,56.000000,59.200000,chamfer_merge:2
-P082,rear_case_shell,-114.100000,56.000000,59.200000,chamfer_merge:2
-P083,rear_case_shell,114.400000,56.000000,59.200000,chamfer_merge:2
-P084,rear_case_shell,114.400000,56.000000,59.200000,chamfer_merge:2
-P085,rear_case_shell,-114.100000,190.000000,59.200000,chamfer_merge:2
-P086,rear_case_shell,-114.100000,190.000000,59.200000,chamfer_merge:2
-P087,rear_case_shell,114.400000,190.000000,59.200000,chamfer_merge:2
-P088,rear_case_shell,114.400000,190.000000,59.200000,chamfer_merge:2
-P089,rear_case_shell,-114.100000,56.000000,67.200000,chamfer_merge:2
-P090,rear_case_shell,-114.100000,56.000000,67.200000,chamfer_merge:2
-P091,rear_case_shell,114.400000,56.000000,67.200000,chamfer_merge:2
-P092,rear_case_shell,114.400000,56.000000,67.200000,chamfer_merge:2
-P093,rear_case_shell,-114.100000,190.000000,67.200000,chamfer_merge:2
-P094,rear_case_shell,-114.100000,190.000000,67.200000,chamfer_merge:2
-P095,rear_case_shell,114.400000,190.000000,67.200000,chamfer_merge:2
-P096,rear_case_shell,114.400000,190.000000,67.200000,chamfer_merge:2
-P097,rear_case_shell,73.500000,225.000000,72.500000,chamfer_merge:2
-P098,rear_case_shell,94.500000,225.000000,72.500000,chamfer_merge:2
-P099,rear_case_shell,73.666667,218.666667,72.666667,chamfer_merge:3
-P100,rear_case_shell,94.333333,218.666667,72.666667,chamfer_merge:3
-P101,rear_case_shell,-114.100000,56.000000,75.200000,chamfer_merge:2
-P102,rear_case_shell,-114.100000,56.000000,75.200000,chamfer_merge:2
-P103,rear_case_shell,114.400000,56.000000,75.200000,chamfer_merge:2
-P104,rear_case_shell,114.400000,56.000000,75.200000,chamfer_merge:2
-P105,rear_case_shell,-114.100000,190.000000,75.200000,chamfer_merge:2
-P106,rear_case_shell,-114.100000,190.000000,75.200000,chamfer_merge:2
-P107,rear_case_shell,114.400000,190.000000,75.200000,chamfer_merge:2
-P108,rear_case_shell,114.400000,190.000000,75.200000,chamfer_merge:2
-P109,rear_case_shell,-114.100000,56.000000,83.200000,chamfer_merge:2
-P110,rear_case_shell,-114.100000,56.000000,83.200000,chamfer_merge:2
-P111,rear_case_shell,114.400000,56.000000,83.200000,chamfer_merge:2
-P112,rear_case_shell,114.400000,56.000000,83.200000,chamfer_merge:2
-P113,rear_case_shell,-114.100000,190.000000,83.200000,chamfer_merge:2
-P114,rear_case_shell,-114.100000,190.000000,83.200000,chamfer_merge:2
-P115,rear_case_shell,114.400000,190.000000,83.200000,chamfer_merge:2
-P116,rear_case_shell,114.400000,190.000000,83.200000,chamfer_merge:2
-P117,rear_case_shell,73.666667,218.666667,165.333333,chamfer_merge:3
-P118,rear_case_shell,94.333333,218.666667,165.333333,chamfer_merge:3
-P119,rear_case_shell,73.500000,225.000000,165.500000,chamfer_merge:2
-P120,rear_case_shell,94.500000,225.000000,165.500000,chamfer_merge:2
-P121,rear_case_shell,-113.666667,224.210338,223.748272,chamfer_merge:3
-P122,rear_case_shell,113.666667,224.210338,223.748272,chamfer_merge:3
-P123,rear_case_shell,-48.400761,224.369106,224.839978,chamfer_merge:3
-P124,rear_case_shell,48.400761,224.369106,224.839978,chamfer_merge:3
-P125,rear_case_shell,-47.952381,108.493333,225.333333,chamfer_merge:3
-P126,rear_case_shell,47.952381,108.493333,225.333333,chamfer_merge:3
-P127,rear_case_shell,-113.666667,202.508515,254.086912,chamfer_merge:3
-P128,rear_case_shell,113.666667,202.508515,254.086912,chamfer_merge:3
-P129,rear_case_shell,-49.285714,202.791674,254.612968,chamfer_merge:2
-P130,rear_case_shell,49.285714,202.791674,254.612968,chamfer_merge:2
-P131,rear_case_shell,-112.000000,25.791675,257.197210,F010
-P132,rear_case_shell,112.000000,25.791675,257.197210,F010
-P133,rear_case_shell,-48.285714,108.160000,258.223470,chamfer_merge:2
-P134,rear_case_shell,48.285714,108.160000,258.223470,chamfer_merge:2
-P135,rear_case_shell,-114.000000,26.137132,260.010728,chamfer_merge:2
-P136,rear_case_shell,114.000000,26.137132,260.010728,chamfer_merge:2
-P137,removable_bottom_plate,-91.000000,28.000000,-4.000000,bounding_box
-P138,removable_bottom_plate,91.000000,28.000000,-4.000000,bounding_box
-P139,removable_bottom_plate,-91.000000,198.000000,-4.000000,bounding_box
-P140,removable_bottom_plate,91.000000,198.000000,-4.000000,bounding_box
-P141,removable_bottom_plate,-91.000000,28.000000,0.000000,bounding_box
-P142,removable_bottom_plate,91.000000,28.000000,0.000000,bounding_box
-P143,removable_bottom_plate,-91.000000,198.000000,0.000000,bounding_box
-P144,removable_bottom_plate,91.000000,198.000000,0.000000,bounding_box
-P145,lcd_dark_glass_visual,-105.000000,-21.299237,91.902505,F001 F004 F005
-P146,lcd_dark_glass_visual,105.000000,-21.299237,91.902505,F002 F004 F005
-P147,lcd_dark_glass_visual,-105.000000,-22.093274,92.000000,F001 F003 F005
-P148,lcd_dark_glass_visual,105.000000,-22.093274,92.000000,F002 F003 F005
-P149,lcd_dark_glass_visual,-105.000000,-1.800142,250.709889,F001 F004 F006
-P150,lcd_dark_glass_visual,105.000000,-1.800142,250.709889,F002 F004 F006
-P151,lcd_dark_glass_visual,-105.000000,-2.594179,250.807384,F001 F003 F006
-P152,lcd_dark_glass_visual,105.000000,-2.594179,250.807384,F002 F003 F006
+P005,front_case_shell,-115.000000,-8.000000,40.000000,F006 F012 F013
+P006,front_case_shell,115.000000,-8.000000,40.000000,F009 F018 F019
+P007,front_case_shell,-115.000000,1.333333,58.000000,F006 F007 F017
+P008,front_case_shell,-112.000000,1.333333,58.000000,F007 F017
+P009,front_case_shell,112.000000,1.333333,58.000000,F008 F017
+P010,front_case_shell,115.000000,1.333333,58.000000,F008 F009 F017
+P011,front_case_shell,-113.500000,17.657706,58.000000,chamfer_merge:2
+P012,front_case_shell,113.500000,17.657706,58.000000,chamfer_merge:2
+P013,front_case_shell,-112.000000,18.000000,58.000000,F007
+P014,front_case_shell,112.000000,18.000000,58.000000,F008
+P015,front_case_shell,-112.000000,-12.384412,85.060612,F053 F054
+P016,front_case_shell,112.000000,-12.384412,85.060612,F042 F043
+P017,front_case_shell,-112.000000,-21.384412,87.446598,F052
+P018,front_case_shell,112.000000,-21.384412,87.446598,F041
+P019,front_case_shell,-107.630472,-20.518896,87.968987,chamfer_merge:10
+P020,front_case_shell,107.630472,-20.518896,87.968987,chamfer_merge:10
+P021,front_case_shell,-109.000000,-12.384412,89.350000,F054 F067
+P022,front_case_shell,109.000000,-12.384412,89.350000,F043 F063
+P023,front_case_shell,-112.000000,-12.384412,90.939388,F054 F055
+P024,front_case_shell,112.000000,-12.384412,90.939388,F043 F044
+P025,front_case_shell,-109.000000,-12.384412,92.200000,F053 F054 F055
+P026,front_case_shell,109.000000,-12.384412,92.200000,F042 F043 F044
+P027,front_case_shell,-112.000000,18.000000,193.739107,F017 F031
+P028,front_case_shell,112.000000,18.000000,193.739107,F017 F029
+P029,front_case_shell,-112.000000,18.000000,221.000000,F031
+P030,front_case_shell,112.000000,18.000000,221.000000,F029
+P031,front_case_shell,-112.000000,8.243394,253.060612,F050 F051
+P032,front_case_shell,112.000000,8.243394,253.060612,F046 F047
+P033,front_case_shell,-111.115680,-0.756606,254.253605,chamfer_merge:2
+P034,front_case_shell,111.115680,-0.756606,254.253605,chamfer_merge:2
+P035,front_case_shell,-112.000000,-0.756606,255.446598,F056
+P036,front_case_shell,112.000000,-0.756606,255.446598,F045
+P037,front_case_shell,-107.768640,-0.756606,255.446598,F056 F073
+P038,front_case_shell,-104.836618,-0.756606,255.446598,F051 F056
+P039,front_case_shell,104.836618,-0.756606,255.446598,F045 F046
+P040,front_case_shell,107.768640,-0.756606,255.446598,F045 F072
+P041,front_case_shell,-109.000000,8.243394,257.350000,F050 F073
+P042,front_case_shell,109.000000,8.243394,257.350000,F047 F072
+P043,front_case_shell,-112.000000,8.243394,258.939388,F049 F050
+P044,front_case_shell,112.000000,8.243394,258.939388,F047 F048
+P045,rear_case_shell,-114.000000,18.000000,1.000000,chamfer_merge:2
+P046,rear_case_shell,114.000000,18.000000,1.000000,chamfer_merge:2
+P047,rear_case_shell,-113.666667,223.666667,1.333333,chamfer_merge:3
+P048,rear_case_shell,113.666667,223.666667,1.333333,chamfer_merge:3
+P049,rear_case_shell,-96.500000,225.000000,19.500000,chamfer_merge:2
+P050,rear_case_shell,96.500000,225.000000,19.500000,chamfer_merge:2
+P051,rear_case_shell,-96.333333,218.666667,19.666667,chamfer_merge:3
+P052,rear_case_shell,96.333333,218.666667,19.666667,chamfer_merge:3
+P053,rear_case_shell,-114.100000,56.000000,43.200000,chamfer_merge:2
+P054,rear_case_shell,-114.100000,56.000000,43.200000,chamfer_merge:2
+P055,rear_case_shell,114.400000,56.000000,43.200000,chamfer_merge:2
+P056,rear_case_shell,114.400000,56.000000,43.200000,chamfer_merge:2
+P057,rear_case_shell,-114.100000,190.000000,43.200000,chamfer_merge:2
+P058,rear_case_shell,-114.100000,190.000000,43.200000,chamfer_merge:2
+P059,rear_case_shell,114.400000,190.000000,43.200000,chamfer_merge:2
+P060,rear_case_shell,114.400000,190.000000,43.200000,chamfer_merge:2
+P061,rear_case_shell,-96.333333,218.666667,46.333333,chamfer_merge:3
+P062,rear_case_shell,96.333333,218.666667,46.333333,chamfer_merge:3
+P063,rear_case_shell,-96.500000,225.000000,46.500000,chamfer_merge:2
+P064,rear_case_shell,96.500000,225.000000,46.500000,chamfer_merge:2
+P065,rear_case_shell,-114.100000,56.000000,51.200000,chamfer_merge:2
+P066,rear_case_shell,-114.100000,56.000000,51.200000,chamfer_merge:2
+P067,rear_case_shell,114.400000,56.000000,51.200000,chamfer_merge:2
+P068,rear_case_shell,114.400000,56.000000,51.200000,chamfer_merge:2
+P069,rear_case_shell,-114.100000,190.000000,51.200000,chamfer_merge:2
+P070,rear_case_shell,-114.100000,190.000000,51.200000,chamfer_merge:2
+P071,rear_case_shell,114.400000,190.000000,51.200000,chamfer_merge:2
+P072,rear_case_shell,114.400000,190.000000,51.200000,chamfer_merge:2
+P073,rear_case_shell,-115.000000,1.333333,58.000000,F005 F010
+P074,rear_case_shell,-112.000000,1.333333,58.000000,F010
+P075,rear_case_shell,112.000000,1.333333,58.000000,F010
+P076,rear_case_shell,115.000000,1.333333,58.000000,F008 F010
+P077,rear_case_shell,-115.000000,18.000000,58.000000,F005
+P078,rear_case_shell,115.000000,18.000000,58.000000,F008
+P079,rear_case_shell,-114.100000,56.000000,59.200000,chamfer_merge:2
+P080,rear_case_shell,-114.100000,56.000000,59.200000,chamfer_merge:2
+P081,rear_case_shell,114.400000,56.000000,59.200000,chamfer_merge:2
+P082,rear_case_shell,114.400000,56.000000,59.200000,chamfer_merge:2
+P083,rear_case_shell,-114.100000,190.000000,59.200000,chamfer_merge:2
+P084,rear_case_shell,-114.100000,190.000000,59.200000,chamfer_merge:2
+P085,rear_case_shell,114.400000,190.000000,59.200000,chamfer_merge:2
+P086,rear_case_shell,114.400000,190.000000,59.200000,chamfer_merge:2
+P087,rear_case_shell,-114.100000,56.000000,67.200000,chamfer_merge:2
+P088,rear_case_shell,-114.100000,56.000000,67.200000,chamfer_merge:2
+P089,rear_case_shell,114.400000,56.000000,67.200000,chamfer_merge:2
+P090,rear_case_shell,114.400000,56.000000,67.200000,chamfer_merge:2
+P091,rear_case_shell,-114.100000,190.000000,67.200000,chamfer_merge:2
+P092,rear_case_shell,-114.100000,190.000000,67.200000,chamfer_merge:2
+P093,rear_case_shell,114.400000,190.000000,67.200000,chamfer_merge:2
+P094,rear_case_shell,114.400000,190.000000,67.200000,chamfer_merge:2
+P095,rear_case_shell,73.500000,225.000000,72.500000,chamfer_merge:2
+P096,rear_case_shell,94.500000,225.000000,72.500000,chamfer_merge:2
+P097,rear_case_shell,73.666667,218.666667,72.666667,chamfer_merge:3
+P098,rear_case_shell,94.333333,218.666667,72.666667,chamfer_merge:3
+P099,rear_case_shell,-114.100000,56.000000,75.200000,chamfer_merge:2
+P100,rear_case_shell,-114.100000,56.000000,75.200000,chamfer_merge:2
+P101,rear_case_shell,114.400000,56.000000,75.200000,chamfer_merge:2
+P102,rear_case_shell,114.400000,56.000000,75.200000,chamfer_merge:2
+P103,rear_case_shell,-114.100000,190.000000,75.200000,chamfer_merge:2
+P104,rear_case_shell,-114.100000,190.000000,75.200000,chamfer_merge:2
+P105,rear_case_shell,114.400000,190.000000,75.200000,chamfer_merge:2
+P106,rear_case_shell,114.400000,190.000000,75.200000,chamfer_merge:2
+P107,rear_case_shell,-114.100000,56.000000,83.200000,chamfer_merge:2
+P108,rear_case_shell,-114.100000,56.000000,83.200000,chamfer_merge:2
+P109,rear_case_shell,114.400000,56.000000,83.200000,chamfer_merge:2
+P110,rear_case_shell,114.400000,56.000000,83.200000,chamfer_merge:2
+P111,rear_case_shell,-114.100000,190.000000,83.200000,chamfer_merge:2
+P112,rear_case_shell,-114.100000,190.000000,83.200000,chamfer_merge:2
+P113,rear_case_shell,114.400000,190.000000,83.200000,chamfer_merge:2
+P114,rear_case_shell,114.400000,190.000000,83.200000,chamfer_merge:2
+P115,rear_case_shell,73.666667,218.666667,165.333333,chamfer_merge:3
+P116,rear_case_shell,94.333333,218.666667,165.333333,chamfer_merge:3
+P117,rear_case_shell,73.500000,225.000000,165.500000,chamfer_merge:2
+P118,rear_case_shell,94.500000,225.000000,165.500000,chamfer_merge:2
+P119,rear_case_shell,-113.666667,224.210338,223.748272,chamfer_merge:3
+P120,rear_case_shell,113.666667,224.210338,223.748272,chamfer_merge:3
+P121,rear_case_shell,-48.400761,224.369106,224.839978,chamfer_merge:3
+P122,rear_case_shell,48.400761,224.369106,224.839978,chamfer_merge:3
+P123,rear_case_shell,-47.952381,108.493333,225.333333,chamfer_merge:3
+P124,rear_case_shell,47.952381,108.493333,225.333333,chamfer_merge:3
+P125,rear_case_shell,-113.666667,202.508515,254.086912,chamfer_merge:3
+P126,rear_case_shell,113.666667,202.508515,254.086912,chamfer_merge:3
+P127,rear_case_shell,-49.285714,202.791674,254.612968,chamfer_merge:2
+P128,rear_case_shell,49.285714,202.791674,254.612968,chamfer_merge:2
+P129,rear_case_shell,-112.000000,25.791675,257.197210,F010
+P130,rear_case_shell,112.000000,25.791675,257.197210,F010
+P131,rear_case_shell,-48.285714,108.160000,258.223470,chamfer_merge:2
+P132,rear_case_shell,48.285714,108.160000,258.223470,chamfer_merge:2
+P133,rear_case_shell,-114.000000,26.137132,260.010728,chamfer_merge:2
+P134,rear_case_shell,114.000000,26.137132,260.010728,chamfer_merge:2
+P135,removable_bottom_plate,-91.000000,28.000000,-4.000000,bounding_box
+P136,removable_bottom_plate,91.000000,28.000000,-4.000000,bounding_box
+P137,removable_bottom_plate,-91.000000,198.000000,-4.000000,bounding_box
+P138,removable_bottom_plate,91.000000,198.000000,-4.000000,bounding_box
+P139,removable_bottom_plate,-91.000000,28.000000,0.000000,bounding_box
+P140,removable_bottom_plate,91.000000,28.000000,0.000000,bounding_box
+P141,removable_bottom_plate,-91.000000,198.000000,0.000000,bounding_box
+P142,removable_bottom_plate,91.000000,198.000000,0.000000,bounding_box
+P143,lcd_dark_glass_visual,-105.000000,-21.299237,91.902505,F001 F004 F005
+P144,lcd_dark_glass_visual,105.000000,-21.299237,91.902505,F002 F004 F005
+P145,lcd_dark_glass_visual,-105.000000,-22.093274,92.000000,F001 F003 F005
+P146,lcd_dark_glass_visual,105.000000,-22.093274,92.000000,F002 F003 F005
+P147,lcd_dark_glass_visual,-105.000000,-1.800142,250.709889,F001 F004 F006
+P148,lcd_dark_glass_visual,105.000000,-1.800142,250.709889,F002 F004 F006
+P149,lcd_dark_glass_visual,-105.000000,-2.594179,250.807384,F001 F003 F006
+P150,lcd_dark_glass_visual,105.000000,-2.594179,250.807384,F002 F003 F006
