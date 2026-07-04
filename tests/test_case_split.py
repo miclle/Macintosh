@@ -72,6 +72,13 @@ class CaseSplitTest(unittest.TestCase):
         self.assertIn("rear_case_shell", generated_names)
         self.assertNotIn("single_piece_slanted_main_shell", generated_names)
 
+    def test_rear_shell_topology_is_cleaned_without_removing_faces(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "generate_macintosh_case.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertIn("rear_case = rear_case.removeSplitter()", source)
+        self.assertNotIn("rear_case.removeShape", source)
+
     def test_split_profile_is_parallel_to_front_slope_and_lower_setback(self) -> None:
         script = Path(__file__).resolve().parents[1] / "scripts" / "generate_macintosh_case.py"
         source = script.read_text(encoding="utf-8")

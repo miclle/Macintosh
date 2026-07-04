@@ -28,7 +28,8 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn("def merge_chamfer_points(points: list[dict[str, object]], tolerance: float, max_distance: float)", source)
         self.assertIn("def looks_like_chamfer_pair(a: App.Vector, b: App.Vector, tolerance: float, max_distance: float)", source)
         self.assertIn("def collect_bounding_box_points(shape, object_name: str)", source)
-        self.assertIn("def rear_review_shape_without_redundant_inner_top_face(shape, tolerance: float)", source)
+        self.assertIn("def redundant_review_faces(object_name: str, shape, tolerance: float)", source)
+        self.assertIn("def review_shape_without_redundant_faces(object_name: str, shape, tolerance: float)", source)
         self.assertIn("return shape.removeShape(faces)", source)
         self.assertIn("FULL_CORNER_OBJECTS = {", source)
         self.assertIn('    "rear_case_shell",', source)
@@ -86,6 +87,31 @@ class PointLabelAnnotationTest(unittest.TestCase):
 
         self.assertFalse(removed_face_points.issubset(actual_points))
         self.assertTrue(removed_front_edge_points.isdisjoint(actual_points))
+
+    def test_selected_review_face_corner_points_are_removed(self) -> None:
+        labels_path = Path(__file__).resolve().parents[1] / "exports" / "front_case_shell_point_labels.csv"
+        with labels_path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+
+        actual_points_by_object = {}
+        for row in rows:
+            actual_points_by_object.setdefault(row["object"], set()).add(
+                (round(float(row["x"]), 6), round(float(row["y"]), 6), round(float(row["z"]), 6))
+            )
+
+        front_left_inner_side_points = {
+            (-112.0, -26.595841, 42.594477),
+            (-112.0, 25.791675, 257.197210),
+        }
+        rear_inner_back_wall_points = {
+            (-112.0, 212.0, 14.0),
+            (112.0, 212.0, 14.0),
+            (-112.0, 212.0, 221.0),
+            (112.0, 212.0, 221.0),
+        }
+
+        self.assertTrue(front_left_inner_side_points.isdisjoint(actual_points_by_object["front_case_shell"]))
+        self.assertTrue(rear_inner_back_wall_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
 
 
 if __name__ == "__main__":

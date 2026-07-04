@@ -606,6 +606,7 @@ def make_main_shell():
     split_profile = case_split_profile()
     front_case = case.common(split_mask_from_profile(split_profile, "front"))
     rear_case = case.common(split_mask_from_profile(split_profile, "rear"))
+    rear_case = rear_case.removeSplitter()
     return front_case, rear_case
 
 

@@ -137,15 +137,16 @@ def collect_prominent_key_points(shape, tolerance: float, object_name: str, min_
     return filtered
 
 
-def redundant_rear_inner_top_faces(shape, tolerance: float):
+def redundant_review_faces(object_name: str, shape, tolerance: float):
     inner_top_z = top_handle_recess_bottom_z() - P.top_handle_recess_floor_thickness
     inner_left_x = -P.body_width / 2.0 + P.wall
     inner_right_x = P.body_width / 2.0 - P.wall
     rear_inner_y = P.body_depth - 16.0
+    front_inner_left_x = -P.body_width / 2.0 + P.wall
     faces = []
     for face in shape.Faces:
         bbox = face.BoundBox
-        if (
+        if object_name == "rear_case_shell" and (
             face.Area > (inner_right_x - inner_left_x) * 100.0
             and abs(bbox.ZMin - inner_top_z) <= tolerance
             and abs(bbox.ZMax - inner_top_z) <= tolerance
@@ -155,11 +156,31 @@ def redundant_rear_inner_top_faces(shape, tolerance: float):
             and abs(bbox.YMax - rear_inner_y) <= tolerance
         ):
             faces.append(face)
+        elif object_name == "rear_case_shell" and (
+            face.Area > (inner_right_x - inner_left_x) * 100.0
+            and abs(bbox.YMin - rear_inner_y) <= tolerance
+            and abs(bbox.YMax - rear_inner_y) <= tolerance
+            and bbox.XMin <= inner_left_x + tolerance
+            and bbox.XMax >= inner_right_x - tolerance
+            and bbox.ZMin <= 14.0 + tolerance
+            and bbox.ZMax >= inner_top_z - tolerance
+        ):
+            faces.append(face)
+        elif object_name == "front_case_shell" and (
+            face.Area > 5000.0
+            and abs(bbox.XMin - front_inner_left_x) <= tolerance
+            and abs(bbox.XMax - front_inner_left_x) <= tolerance
+            and bbox.YMin < -20.0
+            and bbox.YMax > 20.0
+            and bbox.ZMin > 40.0
+            and bbox.ZMax > 250.0
+        ):
+            faces.append(face)
     return faces
 
 
-def rear_review_shape_without_redundant_inner_top_face(shape, tolerance: float):
-    faces = redundant_rear_inner_top_faces(shape, tolerance)
+def review_shape_without_redundant_faces(object_name: str, shape, tolerance: float):
+    faces = redundant_review_faces(object_name, shape, tolerance)
     if not faces:
         return shape
     try:
@@ -168,15 +189,15 @@ def rear_review_shape_without_redundant_inner_top_face(shape, tolerance: float):
         return shape
 
 
-def redundant_rear_inner_top_point_keys(shape, tolerance: float) -> set[tuple[int, int, int]]:
+def redundant_review_point_keys(object_name: str, shape, tolerance: float) -> set[tuple[int, int, int]]:
     keys = set()
-    for face in redundant_rear_inner_top_faces(shape, tolerance):
+    for face in redundant_review_faces(object_name, shape, tolerance):
         for vertex in face.Vertexes:
             keys.add(vertex_key(vertex.Point, tolerance))
     return keys
 
 
-def remove_rear_redundant_inner_top_points(
+def remove_redundant_review_points(
     points: list[dict[str, object]],
     redundant_point_keys: set[tuple[int, int, int]],
     tolerance: float,
@@ -310,19 +331,18 @@ def annotate_points(
     key_points = []
     for target in targets:
         shape = target.Shape
-        redundant_point_keys = set()
-        if target.Name == "rear_case_shell":
-            redundant_point_keys = redundant_rear_inner_top_point_keys(shape, tolerance)
-            shape = rear_review_shape_without_redundant_inner_top_face(shape, tolerance)
+        redundant_point_keys = redundant_review_point_keys(target.Name, shape, tolerance)
+        if redundant_point_keys:
+            shape = review_shape_without_redundant_faces(target.Name, shape, tolerance)
             target.Shape = shape
 
         if target.Name in FULL_CORNER_OBJECTS:
             points = collect_key_points(shape, tolerance, target.Name)
-            if target.Name == "rear_case_shell":
-                points = remove_rear_redundant_inner_top_points(points, redundant_point_keys, tolerance)
+            points = remove_redundant_review_points(points, redundant_point_keys, tolerance)
             key_points.extend(merge_chamfer_points(points, tolerance, chamfer_merge_distance))
         elif target.Name in SHELL_OBJECTS:
             points = collect_prominent_key_points(shape, tolerance, target.Name, shell_min_axis_count)
+            points = remove_redundant_review_points(points, redundant_point_keys, tolerance)
             key_points.extend(merge_chamfer_points(points, tolerance, chamfer_merge_distance))
         elif target.Name in BOUNDING_BOX_OBJECTS:
             key_points.extend(collect_bounding_box_points(shape, target.Name))
