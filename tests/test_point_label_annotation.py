@@ -154,6 +154,13 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertTrue(rear_left_inner_side_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
         self.assertTrue(rear_front_inner_strip_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
 
+    def test_front_lower_shell_closure_faces_are_not_hidden(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "annotate_point_labels.py"
+        source = script.read_text(encoding="utf-8")
+
+        self.assertNotIn("and bbox.YMin <= -8.0 + tolerance", source)
+        self.assertNotIn("and abs(bbox.YMin - front_lower_front_y) <= tolerance", source)
+
 
 if __name__ == "__main__":
     unittest.main()

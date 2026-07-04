@@ -333,38 +333,6 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
         ):
             faces.append(face)
         elif object_name == "front_case_shell" and (
-            face.Area > 1000.0
-            and bbox.XMin <= -P.body_width / 2.0 + P.wall + tolerance
-            and bbox.XMax >= P.body_width / 2.0 - P.wall - tolerance
-            and bbox.YMin <= -8.0 + tolerance
-            and bbox.YMax >= front_lower_front_y - tolerance
-            and abs(bbox.ZMin - front_lower_bottom_floor_z) <= tolerance
-            and abs(bbox.ZMax - front_lower_bottom_floor_z) <= tolerance
-        ):
-            faces.append(face)
-        elif object_name == "front_case_shell" and (
-            face.Area > 50.0
-            and bbox.YMin <= front_lower_front_y + tolerance
-            and bbox.YMax >= -8.0 - tolerance
-            and bbox.ZMin <= front_lower_bottom_floor_z + tolerance
-            and bbox.ZMax <= P.wall + tolerance
-            and (
-                bbox.XMax <= -P.body_width / 2.0 + P.wall + tolerance
-                or bbox.XMin >= P.body_width / 2.0 - P.wall - tolerance
-            )
-        ):
-            faces.append(face)
-        elif object_name == "front_case_shell" and (
-            face.Area > 1000.0
-            and bbox.XMin <= -P.body_width / 2.0 + tolerance
-            and bbox.XMax >= P.body_width / 2.0 - tolerance
-            and abs(bbox.YMin - front_lower_front_y) <= tolerance
-            and abs(bbox.YMax - front_lower_front_y) <= tolerance
-            and bbox.ZMin <= front_lower_bottom_floor_z + tolerance
-            and bbox.ZMax >= 58.0 - tolerance
-        ):
-            faces.append(face)
-        elif object_name == "front_case_shell" and (
             face.Area > 500.0
             and bbox.XMin <= -P.body_width / 2.0 + P.wall + tolerance
             and bbox.XMax >= P.body_width / 2.0 - P.wall - tolerance
