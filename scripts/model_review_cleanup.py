@@ -43,6 +43,8 @@ def redundant_review_faces(object_name: str, shape, params, top_handle_recess_bo
     front_lower_inner_back_wall_y = -6.0
     front_lower_inner_left_wall_x = front_inner_left_x
     front_lower_inner_right_wall_x = front_inner_right_x
+    front_lower_inner_upper_wall_min_z = 39.0
+    front_lower_inner_upper_wall_max_z = 58.0
     front_lower_inner_back_y = -7.0
     front_lower_side_remnant_min_z = 39.0
     front_lower_side_remnant_max_y = 17.5
@@ -256,6 +258,24 @@ def redundant_review_faces(object_name: str, shape, params, top_handle_recess_bo
             and abs(bbox.YMax - front_lower_inner_floor_front_y) <= tolerance
             and bbox.ZMin <= front_lower_inner_floor_z + tolerance
             and bbox.ZMax >= 55.0 - tolerance
+        ):
+            faces.append(face)
+        elif object_name == "front_case_shell" and (
+            face.Area > 300.0
+            and abs(bbox.YMin - front_lower_inner_floor_back_y) <= tolerance
+            and abs(bbox.YMax - front_lower_inner_floor_front_y) <= tolerance
+            and bbox.ZMin >= front_lower_inner_upper_wall_min_z - tolerance
+            and bbox.ZMax <= front_lower_inner_upper_wall_max_z + tolerance
+            and (
+                (
+                    abs(bbox.XMin - front_lower_inner_left_wall_x) <= tolerance
+                    and abs(bbox.XMax - front_lower_inner_left_wall_x) <= tolerance
+                )
+                or (
+                    abs(bbox.XMin - front_lower_inner_right_wall_x) <= tolerance
+                    and abs(bbox.XMax - front_lower_inner_right_wall_x) <= tolerance
+                )
+            )
         ):
             faces.append(face)
         elif object_name == "front_case_shell" and (

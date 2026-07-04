@@ -177,6 +177,8 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn("front_lower_inner_back_wall_y = -6.0", cleanup_source)
         self.assertIn("front_lower_inner_left_wall_x = front_inner_left_x", cleanup_source)
         self.assertIn("front_lower_inner_right_wall_x = front_inner_right_x", cleanup_source)
+        self.assertIn("front_lower_inner_upper_wall_min_z = 39.0", cleanup_source)
+        self.assertIn("front_lower_inner_upper_wall_max_z = 58.0", cleanup_source)
 
     def test_front_lower_shell_closure_faces_are_not_hidden(self) -> None:
         script = Path(__file__).resolve().parents[1] / "scripts" / "model_review_cleanup.py"
