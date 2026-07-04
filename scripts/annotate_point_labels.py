@@ -156,6 +156,7 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
     rear_plate_baffle_back_y = 198.0
     rear_plate_corner_post_min_area = 20.0
     rear_plate_corner_post_max_area = 25.0
+    rear_front_bottom_baffle_max_z = 58.0
     rear_front_lower_strip_min_z = 58.0
     rear_front_lower_strip_max_z = 64.0
     rear_front_lower_horizontal_z = 58.0
@@ -229,6 +230,16 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
             and bbox.YMax >= rear_front_inner_y - tolerance
             and abs(bbox.ZMin - rear_front_lower_horizontal_z) <= tolerance
             and abs(bbox.ZMax - rear_front_lower_horizontal_z) <= tolerance
+        ):
+            faces.append(face)
+        elif object_name == "rear_case_shell" and (
+            face.Area > 3000.0
+            and bbox.XMin <= -P.body_width / 2.0 + tolerance
+            and bbox.XMax >= P.body_width / 2.0 - tolerance
+            and abs(bbox.YMin - rear_front_inner_y) <= tolerance
+            and abs(bbox.YMax - rear_front_inner_y) <= tolerance
+            and abs(bbox.ZMin - rear_lower_plate_rim_floor_z) <= tolerance
+            and abs(bbox.ZMax - rear_front_bottom_baffle_max_z) <= tolerance
         ):
             faces.append(face)
         elif object_name == "rear_case_shell" and (

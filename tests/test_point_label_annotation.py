@@ -41,6 +41,7 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn("rear_plate_baffle_top_z = 14.0", source)
         self.assertIn("rear_plate_corner_post_min_area = 20.0", source)
         self.assertIn("rear_plate_corner_post_max_area = 25.0", source)
+        self.assertIn("rear_front_bottom_baffle_max_z = 58.0", source)
         self.assertIn("rear_front_lower_strip_min_z = 58.0", source)
         self.assertIn("rear_front_lower_horizontal_z = 58.0", source)
         self.assertIn("rear_upper_front_strip_min_z = inner_top_z", source)
