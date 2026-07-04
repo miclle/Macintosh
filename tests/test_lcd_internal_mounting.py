@@ -10,7 +10,7 @@ class LcdInternalMountingTest(unittest.TestCase):
         script = Path(__file__).resolve().parents[1] / "scripts" / "generate_macintosh_case.py"
         return ast.parse(script.read_text(encoding="utf-8"))
 
-    def test_front_shell_has_internal_lcd_screw_mount_parameters(self) -> None:
+    def test_front_shell_has_no_internal_lcd_screw_mount_parameters(self) -> None:
         tree = self._tree()
         params = next(node for node in ast.walk(tree) if isinstance(node, ast.ClassDef) and node.name == "Params")
         param_names = {
@@ -19,15 +19,15 @@ class LcdInternalMountingTest(unittest.TestCase):
             if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name)
         }
 
-        self.assertIn("lcd_mount_boss_radius", param_names)
-        self.assertIn("lcd_mount_screw_hole_radius", param_names)
-        self.assertIn("lcd_mount_boss_depth", param_names)
-        self.assertIn("lcd_mount_screw_inset", param_names)
+        self.assertNotIn("lcd_mount_boss_radius", param_names)
+        self.assertNotIn("lcd_mount_screw_hole_radius", param_names)
+        self.assertNotIn("lcd_mount_boss_depth", param_names)
+        self.assertNotIn("lcd_mount_screw_inset", param_names)
 
-    def test_internal_lcd_mounts_are_fused_before_case_split(self) -> None:
+    def test_internal_lcd_mounts_are_not_fused_into_front_shell(self) -> None:
         tree = self._tree()
         function_names = {node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
-        self.assertIn("make_lcd_internal_mounts", function_names)
+        self.assertNotIn("make_lcd_internal_mounts", function_names)
         self.assertIn("make_front_inner_relief_cut", function_names)
 
         make_main_shell = next(
@@ -36,7 +36,7 @@ class LcdInternalMountingTest(unittest.TestCase):
         )
         source_names = {node.id for node in ast.walk(make_main_shell) if isinstance(node, ast.Name)}
         self.assertIn("front_inner_relief_cut", source_names)
-        self.assertIn("lcd_mounts", source_names)
+        self.assertNotIn("lcd_mounts", source_names)
 
         cutter_tuples = [
             node
@@ -46,7 +46,7 @@ class LcdInternalMountingTest(unittest.TestCase):
         ]
         self.assertTrue(cutter_tuples)
 
-        fuse_calls = [
+        lcd_mount_fuse_calls = [
             node
             for node in ast.walk(make_main_shell)
             if isinstance(node, ast.Call)
@@ -54,27 +54,7 @@ class LcdInternalMountingTest(unittest.TestCase):
             and node.func.attr == "fuse"
             and any(isinstance(arg, ast.Name) and arg.id == "lcd_mounts" for arg in node.args)
         ]
-        self.assertTrue(fuse_calls)
-
-    def test_four_lcd_mount_bosses_have_screw_holes(self) -> None:
-        tree = self._tree()
-        function_names = {node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
-        self.assertIn("make_lcd_internal_mounts", function_names)
-
-        mount_function = next(
-            node for node in ast.walk(tree)
-            if isinstance(node, ast.FunctionDef) and node.name == "make_lcd_internal_mounts"
-        )
-        source_names = {node.id for node in ast.walk(mount_function) if isinstance(node, ast.Name)}
-        self.assertIn("bosses", source_names)
-        self.assertIn("holes", source_names)
-
-        constants = [
-            node.value
-            for node in ast.walk(mount_function)
-            if isinstance(node, ast.Constant) and isinstance(node.value, int)
-        ]
-        self.assertIn(4, constants)
+        self.assertFalse(lcd_mount_fuse_calls)
 
 
 if __name__ == "__main__":

@@ -57,8 +57,8 @@ closed face at z = 0.
   clipped section instead of a segmented top-front bevel.
 - The lower front transition is a rear-set step instead of ending the slope at
   the LCD frame.
-- The LCD installs from inside the enclosure against the front shell, using
-  four integral screw bosses around the LCD opening.
+- The LCD opening is kept clear inside the front shell, without integral screw
+  bosses around the screen opening.
 - Deep side body with one continuous main top plane and clipped rear top
   corners.
 - Clean top surface with a narrower 98.6 x 128 x 51 mm recessed carry-handle
@@ -69,8 +69,6 @@ closed face at z = 0.
   closed when viewed from below.
 - The lower face of the front upper shell remains sealed below the internal
   relief pocket, leaving a 3 mm floor instead of an open slot.
-- Internal LCD retaining bosses: 4.2 mm boss radius, 1.35 mm screw pilot hole
-  radius, 9 mm boss depth, positioned just outside the LCD opening.
 - Front I/O openings, badge details, LED/button details, unsupported rear
   decorative parts, and the old removable bottom plate are omitted.
 

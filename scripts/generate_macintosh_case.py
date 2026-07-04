@@ -3,8 +3,8 @@
 The model follows the user's latest reference photos: split front/rear main
 shells, slanted front face, lower front lip that projects forward, slightly
 lower rear top with clipped back corners, a recessed top carry handle, and side
-vents. The LCD is retained from inside the front shell with integral screw
-bosses around the screen opening.
+vents. The LCD opening keeps a consistent sloped bevel without internal screw
+bosses.
 """
 
 from __future__ import annotations
@@ -47,10 +47,6 @@ class Params:
     screen_bottom_bezel_seal_depth: float = 4.0
     screen_bottom_bezel_seal_overlap: float = 0.2
     screen_lower_forward_y: float = -28.0
-    lcd_mount_boss_radius: float = 4.2
-    lcd_mount_screw_hole_radius: float = 1.35
-    lcd_mount_boss_depth: float = 9.0
-    lcd_mount_screw_inset: float = 4.0
     front_inner_relief_depth: float = 42.0
     front_inner_relief_floor_thickness: float = 3.0
     top_handle_recess_base_width: float = 126.0
@@ -428,32 +424,6 @@ def make_screen_bottom_bezel_seal():
     return seal
 
 
-def make_lcd_internal_mounts():
-    mount_x = P.lcd_width / 2.0 + P.lcd_mount_screw_inset
-    bottom_z = P.screen_z - P.lcd_mount_screw_inset
-    top_z = P.screen_z + P.lcd_height + P.lcd_mount_screw_inset
-    boss_y_offset = screen_bezel_recess_depth() + 1.2
-    expected_mount_count = 4
-    mount_points = [
-        (-mount_x, bottom_z),
-        (mount_x, bottom_z),
-        (-mount_x, top_z),
-        (mount_x, top_z),
-    ]
-    if len(mount_points) != expected_mount_count:
-        raise ValueError("LCD mount layout must keep four corner screw bosses")
-
-    bosses = []
-    holes = []
-    for x, z in mount_points:
-        y = front_y_at(z) + boss_y_offset
-        bosses.append(cyl_y(P.lcd_mount_boss_radius, P.lcd_mount_boss_depth, x, y, z))
-        holes.append(cyl_y(P.lcd_mount_screw_hole_radius, P.lcd_mount_boss_depth + 2, x, y - 1, z))
-
-    mount_body = Part.makeCompound(bosses)
-    return mount_body.cut(Part.makeCompound(holes))
-
-
 def make_front_inner_relief_cut(front_bottom_z: float, front_top_z: float):
     relief_bottom_z = front_bottom_z + P.front_inner_relief_floor_thickness
     relief_height = front_top_z - relief_bottom_z
@@ -566,9 +536,6 @@ def make_main_shell():
     shell = shell.cut(screen_cut)
     for cutter in (handle_cut,):
         shell = shell.cut(cutter)
-
-    lcd_mounts = make_lcd_internal_mounts()
-    shell = shell.fuse(lcd_mounts)
 
     # Actual side vent openings, cut through both side walls.
     vent_y = rear_side_vent_y_origin()
