@@ -179,6 +179,8 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn("front_upper_inner_hanging_strip_max_z = 261.0", cleanup_source)
         self.assertIn("front_lower_slope_hanging_strip_min_y = -26.0", cleanup_source)
         self.assertIn("front_lower_slope_hanging_strip_max_z = 46.0", cleanup_source)
+        self.assertIn("front_lcd_rear_lower_internal_strip_min_y = -22.4", cleanup_source)
+        self.assertIn("front_lcd_rear_lower_internal_strip_max_z = 93.0", cleanup_source)
         self.assertIn("rear_upper_front_sloped_wall_min_y = 1.0", cleanup_source)
         self.assertIn("rear_upper_front_sloped_wall_max_z = 262.0", cleanup_source)
         self.assertIn("rear_upper_front_sloped_panel_min_y = 38.0", cleanup_source)

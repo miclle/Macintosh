@@ -67,6 +67,10 @@ def redundant_review_faces(object_name: str, shape, params, top_handle_recess_bo
     front_lower_slope_hanging_strip_max_y = -6.0
     front_lower_slope_hanging_strip_min_z = 42.0
     front_lower_slope_hanging_strip_max_z = 46.0
+    front_lcd_rear_lower_internal_strip_min_y = -22.4
+    front_lcd_rear_lower_internal_strip_max_y = -18.0
+    front_lcd_rear_lower_internal_strip_min_z = 88.0
+    front_lcd_rear_lower_internal_strip_max_z = 93.0
     front_lower_inner_upper_wall_min_z = 39.0
     front_lower_inner_upper_wall_max_z = 58.0
     front_lower_inner_back_y = -7.0
@@ -362,6 +366,16 @@ def redundant_review_faces(object_name: str, shape, params, top_handle_recess_bo
             and bbox.YMax <= front_lower_slope_hanging_strip_max_y + tolerance
             and bbox.ZMin >= front_lower_slope_hanging_strip_min_z - tolerance
             and bbox.ZMax <= front_lower_slope_hanging_strip_max_z + tolerance
+        ):
+            faces.append(face)
+        elif object_name == "front_case_shell" and (
+            face.Area > 50.0
+            and bbox.XMin <= -105.0 + tolerance
+            and bbox.XMax >= 105.0 - tolerance
+            and bbox.YMin >= front_lcd_rear_lower_internal_strip_min_y - tolerance
+            and bbox.YMax <= front_lcd_rear_lower_internal_strip_max_y + tolerance
+            and bbox.ZMin >= front_lcd_rear_lower_internal_strip_min_z - tolerance
+            and bbox.ZMax <= front_lcd_rear_lower_internal_strip_max_z + tolerance
         ):
             faces.append(face)
         elif object_name == "front_case_shell" and (
