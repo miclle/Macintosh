@@ -33,6 +33,9 @@ class PointLabelAnnotationTest(unittest.TestCase):
         self.assertIn("return shape.removeShape(faces)", source)
         self.assertIn("front_inner_left_x = -P.body_width / 2.0 + P.wall", source)
         self.assertIn("front_inner_right_x = P.body_width / 2.0 - P.wall", source)
+        self.assertIn("rear_inner_floor_z = 14.0", source)
+        self.assertIn("rear_front_lower_strip_min_z = 58.0", source)
+        self.assertIn("rear_upper_front_strip_min_z = inner_top_z", source)
         self.assertIn("FULL_CORNER_OBJECTS = {", source)
         self.assertIn('    "rear_case_shell",', source)
         self.assertIn("target.Name in FULL_CORNER_OBJECTS", source)
@@ -127,12 +130,19 @@ class PointLabelAnnotationTest(unittest.TestCase):
             (-112.0, 212.0, 221.0),
             (-112.0, 21.347217, 257.197210),
         }
+        rear_front_inner_strip_points = {
+            (-112.0, 18.0, 58.0),
+            (-112.0, 18.0, 63.575516),
+            (112.0, 18.0, 58.0),
+            (112.0, 18.0, 63.575516),
+        }
 
         self.assertTrue(front_left_inner_side_points.isdisjoint(actual_points_by_object["front_case_shell"]))
         self.assertTrue(front_right_inner_side_points.isdisjoint(actual_points_by_object["front_case_shell"]))
         self.assertTrue(rear_inner_back_wall_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
         self.assertTrue(rear_right_inner_side_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
         self.assertTrue(rear_left_inner_side_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
+        self.assertTrue(rear_front_inner_strip_points.isdisjoint(actual_points_by_object["rear_case_shell"]))
 
 
 if __name__ == "__main__":

@@ -142,6 +142,12 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
     inner_left_x = -P.body_width / 2.0 + P.wall
     inner_right_x = P.body_width / 2.0 - P.wall
     rear_inner_y = P.body_depth - 16.0
+    rear_front_inner_y = 18.0
+    rear_inner_floor_z = 14.0
+    rear_front_lower_strip_min_z = 58.0
+    rear_front_lower_strip_max_z = 64.0
+    rear_upper_front_strip_min_z = inner_top_z
+    rear_upper_front_strip_max_z = P.body_height + 1.0
     front_inner_left_x = -P.body_width / 2.0 + P.wall
     front_inner_right_x = P.body_width / 2.0 - P.wall
     faces = []
@@ -185,6 +191,36 @@ def redundant_review_faces(object_name: str, shape, tolerance: float):
             and bbox.YMax >= rear_inner_y - tolerance
             and bbox.ZMin <= 14.0 + tolerance
             and bbox.ZMax >= inner_top_z - tolerance
+        ):
+            faces.append(face)
+        elif object_name == "rear_case_shell" and (
+            face.Area > 1000.0
+            and bbox.XMin <= inner_left_x + tolerance
+            and bbox.XMax >= inner_right_x - tolerance
+            and bbox.YMin >= rear_front_inner_y - 1.0
+            and bbox.YMax <= rear_front_inner_y + tolerance
+            and bbox.ZMin >= rear_front_lower_strip_min_z - tolerance
+            and bbox.ZMax <= rear_front_lower_strip_max_z + tolerance
+        ):
+            faces.append(face)
+        elif object_name == "rear_case_shell" and (
+            face.Area > (inner_right_x - inner_left_x) * 40.0
+            and bbox.XMin <= inner_left_x + tolerance
+            and bbox.XMax >= inner_right_x - tolerance
+            and bbox.YMin <= rear_front_inner_y + tolerance
+            and bbox.YMax >= rear_inner_y - tolerance
+            and abs(bbox.ZMin - rear_inner_floor_z) <= tolerance
+            and abs(bbox.ZMax - rear_inner_floor_z) <= tolerance
+        ):
+            faces.append(face)
+        elif object_name == "rear_case_shell" and (
+            face.Area > 3000.0
+            and bbox.XMin <= inner_left_x + tolerance
+            and bbox.XMax >= inner_right_x - tolerance
+            and bbox.YMin >= 25.0
+            and bbox.YMax <= 42.0
+            and bbox.ZMin >= rear_upper_front_strip_min_z - tolerance
+            and bbox.ZMax <= rear_upper_front_strip_max_z + tolerance
         ):
             faces.append(face)
         elif object_name == "front_case_shell" and (
