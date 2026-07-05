@@ -13,11 +13,11 @@ class Params:
     lcd_width: float = 210.0
     lcd_height: float = 160.0
     body_width: float = 230.0
-    body_depth: float = 228.0
-    body_height: float = 275.0
+    body_depth: float = 220.0
+    body_height: float = 256.0
     wall: float = 4.0
     front_tilt_deg: float = -7.0
-    screen_z: float = 92.0
+    screen_z: float = 86.0
     screen_flat_frame_width: float = 5.0
     screen_bezel_slope_width: float = 3.0
     screen_bezel_slope_angle_deg: float = 30.0
@@ -190,10 +190,10 @@ def add_xz_view(svg: Svg, ox: float, oy: float, title: str, rear: bool = False) 
         svg.text(x0 + width / 2, sz(panel_z + 21), "front lower closed panel", "label")
 
     svg.dimension_h(x0, x0 + width, y0 + height + 18, y0 + height, "230 mm overall width")
-    svg.dimension_v(y0, y0 + height, x0 - 20, x0, "262 mm visible height")
+    svg.dimension_v(y0, y0 + height, x0 - 20, x0, "256 mm visible height")
     svg.dimension_h(sx(-P.lcd_width / 2), sx(P.lcd_width / 2), sz(P.screen_z + P.lcd_height) - 13, sz(P.screen_z + P.lcd_height), "LCD 210 mm")
     svg.dimension_v(sz(P.screen_z + P.lcd_height), sz(P.screen_z), x0 + width + 20, x0 + width, "LCD 160 mm")
-    svg.dimension_v(sz(P.screen_z), y0 + height, x0 + width + 34, x0 + width, "screen bottom 92 mm")
+    svg.dimension_v(sz(P.screen_z), y0 + height, x0 + width + 34, x0 + width, "screen bottom 86 mm")
     svg.note(x0, y0 + height + 32, ["All dimensions in mm", "Dimension lines stay outside the part outline"])
 
 
@@ -245,8 +245,8 @@ def add_yz_side_view(svg: Svg, ox: float, oy: float, title: str, mirrored: bool 
         svg.rect(x, sz(z + P.rear_side_vent_slot_height), vent_len, P.rear_side_vent_slot_height, "feature")
 
     svg.rect(side_y(P.body_depth * 0.47), sz(P.body_height), P.top_handle_recess_length, top_handle_recess_depth(), "hidden")
-    svg.dimension_h(ox, ox + depth, oy + height + 18, oy + height, "255 mm actual side depth")
-    svg.dimension_v(oy, oy + height, ox - 18, ox, "262 mm visible height")
+    svg.dimension_h(ox, ox + depth, oy + height + 18, oy + height, "250 mm actual side depth")
+    svg.dimension_v(oy, oy + height, ox - 18, ox, "256 mm visible height")
     svg.dimension_h(side_y(vent_y), side_y(vent_y + vent_len), sz(P.rear_side_vent_bottom_margin) + 17, sz(P.rear_side_vent_bottom_margin), "vent run 134 mm")
     svg.dimension_v(sz(P.rear_side_vent_bottom_margin + 5 * P.rear_side_vent_row_spacing + P.rear_side_vent_slot_height), sz(P.rear_side_vent_bottom_margin), ox + depth + 18, ox + depth, "6 vents, 8 mm pitch")
     svg.dimension_v(sz(front_top_z), sz(front_bottom_z), ox + depth + 32, ox + depth, "front slope span")
@@ -282,7 +282,7 @@ def add_xy_view(svg: Svg, ox: float, oy: float, title: str, bottom: bool = False
         handle_w = top_handle_recess_width()
         svg.dimension_h(sx(-handle_w / 2), sx(handle_w / 2), sy(P.body_depth * 0.47 + P.top_handle_recess_length) - 12, sy(P.body_depth * 0.47 + P.top_handle_recess_length), "handle 98.6 mm")
         svg.dimension_v(sy(P.body_depth * 0.47 + P.top_handle_recess_length), sy(P.body_depth * 0.47), ox + width + 18, ox + width, "handle 128 mm")
-    svg.note(ox, oy + depth + 32, ["Actual depth includes front lip projection", "Design body depth parameter is 228 mm"])
+    svg.note(ox, oy + depth + 32, ["Actual depth includes front lip projection", "Design body depth parameter is 220 mm"])
 
 
 def build_svg() -> str:

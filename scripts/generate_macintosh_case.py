@@ -31,14 +31,14 @@ class Params:
     lcd_width: float = 210.0
     lcd_height: float = 160.0
     body_width: float = 230.0
-    body_depth: float = 228.0
-    body_height: float = 275.0
+    body_depth: float = 220.0
+    body_height: float = 256.0
     body_corner_radius: float = 2.0
     edge_soft_radius: float = 0.45
     wall: float = 4.0
     front_tilt_deg: float = -7.0
 
-    screen_z: float = 92.0
+    screen_z: float = 86.0
     screen_flat_frame_width: float = 5.0
     screen_bezel_slope_width: float = 3.0
     screen_bezel_slope_angle_deg: float = 30.0

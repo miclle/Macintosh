@@ -34,15 +34,14 @@ The mechanical constraint is the salvaged iPad LCD:
 
 The design envelope is:
 
-- Body: 230 x 228 x 275 mm
+- Body: 230 x 220 x 256 mm
 - Front face tilt: 7 degrees
 - Shell wall: 4 mm
 - Soft edge radius: 0.45 mm
 
 The current generated review model has an actual visible envelope of roughly
-230 x 254.7 x 261.9 mm because the slanted lower front lip projects forward and
-the separate bottom plate has been removed. The rear bottom is now an integral
-closed face at z = 0.
+230.0 x 246.7 x 255.8 mm because the slanted lower front lip projects forward.
+The rear bottom is now an integral closed face at z = 0.
 
 ## Included model features
 
